@@ -1251,3 +1251,30 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
     }
   ]);
 })();
+
+
+// Diapos 75 à 77, une croyance au centre (28 novembre). Antonin : « possibilité de cliquer
+// sur le cercle du milieu pour faire apparaître les autres ». Un clic sur le cercle révèle,
+// l'une après l'autre, toutes les flèches encore cachées (par le même chemin que « suivant »,
+// donc la vue présentateur suit) ; les flèches du clavier restent une par une.
+(function () {
+  var IDS = ['masni-c1-croyances-ex-complot', 'masni-c1-croyances-ex-paranormal', 'masni-c1-croyances-ex-pseudo'];
+  var st = document.createElement('style');
+  st.textContent = IDS.map(function (id) { return '#' + id + ':not(.editing) .cl-centre{cursor:pointer}'; }).join('');
+  document.head.appendChild(st);
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('.cl-centre');
+    if (!c) return;
+    var slide = c.closest('section.slide');
+    if (!slide || IDS.indexOf(slide.id) < 0 || slide.classList.contains('editing') || !slide.classList.contains('active')) return;
+    e.stopPropagation(); e.preventDefault();
+    var bouton = document.getElementById('btn-next');
+    if (!bouton) return;
+    (function suite() {
+      var reste = Array.prototype.some.call(slide.querySelectorAll('.step'), function (s) { return !s.classList.contains('shown'); });
+      if (!reste || !slide.classList.contains('active')) return;
+      bouton.click();
+      setTimeout(suite, 280);
+    })();
+  }, true);
+})();
