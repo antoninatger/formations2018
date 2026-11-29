@@ -1278,3 +1278,94 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
     })();
   }, true);
 })();
+
+
+// Diapo de titre (29 novembre). Antonin : « Il ne faut pas que le QR code apparaisse, il
+// apparaît uniquement quand je vais dans le menu en haut et je vais sur chacun son PC ou
+// téléphone. » Le QR code posé sur une diapo (widget qr-vote) reste caché en mode
+// Présentation, et tant que le vote n'est pas branché (cadre encore vide) ; jamais en édition.
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '#deck .slide:not(.editing) .wqr-vote{visibility:hidden}' +
+    'html:not(.vp-sans-telephone) #deck .slide:not(.editing) .wqr-vote:not(:empty){visibility:visible}';
+  document.head.appendChild(st);
+})();
+
+
+// Diapo 32, « Définitions des théories du complot » (29 novembre, essai). Antonin : « fais
+// apparaître, non pas d'un bloc, mais lettre par lettre. Enfin, ça va vite, mais c'est comme
+// si ça apparaissait en même temps que la lecture. » Le paragraphe lui-même n'est pas
+// touché : une copie « ed- » (jamais enregistrée) s'écrit par-dessus, puis s'efface quand
+// elle a fini. Pour l'étendre à d'autres diapos : ajouter leur id à IDS.
+(function () {
+  var IDS = ['masni-c1-definitions-tdc'];
+  var MS = 16; // millisecondes par lettre
+  var st = document.createElement('style');
+  st.textContent =
+    '[data-ed-tape]{visibility:hidden !important}' +
+    '.ed-tape{position:absolute;z-index:3;pointer-events:none;margin:0}' +
+    '.ed-tape .ed-l{opacity:0}.ed-tape .ed-l.ed-vu{opacity:1}' +
+    '.slide.editing .ed-tape{display:none}';
+  document.head.appendChild(st);
+  function lettres(src, dst) {
+    var out = [];
+    src.childNodes.forEach(function (n) {
+      if (n.nodeType === 3) {
+        Array.from(n.textContent).forEach(function (c) {
+          var s = document.createElement('span'); s.className = 'ed-l'; s.textContent = c; dst.appendChild(s); out.push(s);
+        });
+      } else if (n.nodeType === 1 && !n.hasAttribute('hidden')) {
+        var e = n.cloneNode(false); dst.appendChild(e); out = out.concat(lettres(n, e));
+      }
+    });
+    return out;
+  }
+  function finir(p) {
+    if (p._edTape) { clearInterval(p._edTape.minuterie); p._edTape.el.remove(); p._edTape = null; }
+    p.removeAttribute('data-ed-tape');
+  }
+  function ecrire(p) {
+    finir(p);
+    var slide = p.closest('section.slide');
+    if (!slide || slide.classList.contains('editing')) return;
+    var src = p.querySelector('.t-fr:not([hidden])') || p.querySelector('.t-fr') || p;
+    var el = document.createElement(p.tagName === 'P' ? 'p' : 'div');
+    // mêmes classes que le paragraphe (sauf step / shown) : même police, même taille
+    el.className = p.className.replace(/\b(step|shown)\b/g, ' ') + ' ed-tape';
+    el.style.left = p.offsetLeft + 'px'; el.style.top = p.offsetTop + 'px'; el.style.width = p.offsetWidth + 'px';
+    el.style.maxWidth = 'none'; el.style.margin = '0'; el.style.opacity = '1'; el.style.transform = 'none';
+    var cible = el;
+    if (src !== p) { cible = src.cloneNode(false); el.appendChild(cible); }
+    var ls = lettres(src, cible);
+    p.parentNode.appendChild(el);
+    p.setAttribute('data-ed-tape', '');
+    var i = 0;
+    var minuterie = setInterval(function () {
+      // deux lettres par tick si le texte est long : la lecture reste devant
+      var pas = ls.length > 250 ? 2 : 1;
+      for (var k = 0; k < pas && i < ls.length; k++) ls[i++].classList.add('ed-vu');
+      if (i >= ls.length) finir(p);
+    }, MS);
+    p._edTape = { el: el, minuterie: minuterie };
+  }
+  function brancher() {
+    IDS.forEach(function (id) {
+      var slide = document.getElementById(id);
+      if (!slide || slide._edTapeBranche) return;
+      slide._edTapeBranche = true;
+      slide.querySelectorAll('.step').forEach(function (p) {
+        var avant = p.classList.contains('shown');
+        new MutationObserver(function () {
+          var maintenant = p.classList.contains('shown');
+          if (maintenant && !avant) ecrire(p);
+          if (!maintenant && avant) finir(p);
+          avant = maintenant;
+        }).observe(p, { attributes: true, attributeFilter: ['class'] });
+      });
+    });
+  }
+  brancher();
+  var deck = document.getElementById('deck');
+  if (deck) new MutationObserver(brancher).observe(deck, { childList: true });
+})();
