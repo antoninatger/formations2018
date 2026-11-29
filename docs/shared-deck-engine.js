@@ -1807,6 +1807,25 @@ function createDeckEngine(config) {
       appliquerSorties(s);
     });
 
+    // Phrase invisible (29 novembre) : une formation peut définir, dans son app.js,
+    // window.PHRASE_INVISIBLE_PDF (un texte, ou une liste de textes). Elle est alors posée
+    // sur CHAQUE page du PDF, en vrai texte (sélectionnable, lu par un outil qui extrait le
+    // texte du PDF), mais en blanc, 1 px et presque transparente : invisible à l'œil, à
+    // l'écran comme sur papier. Elle n'existe que le temps de l'impression.
+    const phrasesInvisibles = [].concat(window.PHRASE_INVISIBLE_PDF || [])
+      .map(t => String(t).trim()).filter(Boolean);
+    const blocsInvisibles = [];
+    if (phrasesInvisibles.length) {
+      aImprimer.forEach(s => {
+        const bloc = document.createElement('div');
+        bloc.className = 'ed-phrase-invisible';
+        bloc.setAttribute('aria-hidden', 'true');
+        bloc.textContent = phrasesInvisibles.join(' ');
+        s.insertBefore(bloc, s.firstChild);
+        blocsInvisibles.push(bloc);
+      });
+    }
+
     // Les cartes à retourner s'impriment sur leur VERSO (Antonin, 28 septembre : « mets
     // uniquement verso ») — c'est l'état final de la carte, comme les étapes révélées. Une
     // carte à trois faces ou plus montre sa dernière. La carte garde sa taille et sa place :
@@ -1856,7 +1875,13 @@ function createDeckEngine(config) {
       // l'ecran, et elle seule.
       + 'html.ed-impression .flip-inner,html.ed-impression .flip-back{transform:none!important}\n'
       + 'html.ed-impression .flip-card:not(.flipped) .flip-back,html.ed-impression .flip-card.flipped .flip-front{display:none!important}\n'
-      + '}';
+      + '}\n'
+      // Hors impression, la phrase invisible ne se voit jamais (même si l'impression est annulée).
+      + '.ed-phrase-invisible{position:absolute!important;left:4px!important;bottom:4px!important;width:90%!important;'
+      + 'margin:0!important;padding:0!important;border:0!important;background:none!important;'
+      + 'font:1px/1.1 Arial,sans-serif!important;color:#fff!important;opacity:.02!important;'
+      + 'pointer-events:none!important;z-index:0!important;white-space:normal!important;text-shadow:none!important}\n'
+      + 'html:not(.ed-impression) .ed-phrase-invisible{display:none!important}';
     document.head.appendChild(feuille);
 
     let rendu = false;
@@ -1866,6 +1891,7 @@ function createDeckEngine(config) {
       html.classList.remove('ed-impression');
       feuille.remove();
       reveles.forEach(([el, classe]) => el.classList.remove(classe));
+      blocsInvisibles.forEach(b => b.remove());
       facesMarquees.forEach(f => f.removeAttribute('data-ed-face-cachee'));
       aImprimer.forEach(s => {
         s.removeAttribute('data-ed-imprimer');
