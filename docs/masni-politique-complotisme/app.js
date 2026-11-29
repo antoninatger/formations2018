@@ -944,8 +944,21 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
     Array.prototype.forEach.call(slide.children, ajouter);
     return b;
   }
+  // La diapo qui s'en va garde son agrandissement le temps de son fondu (29 novembre).
+  var courante = '', sortante = '', idCourant = null, minuteur = null;
+  function ecrire() { feuille.textContent = sortante + (sortante && courante ? '\n' : '') + courante; }
+  // La règle ne dépend pas de .active : quand on change de diapo, celle d'avant la garde 0,9 s.
+  function garder() {
+    if (!courante) return;
+    sortante = courante; courante = '';
+    clearTimeout(minuteur); minuteur = setTimeout(function () { sortante = ''; ecrire(); }, 900);
+  }
+  function poser(r, id) {
+    if (id !== idCourant) { garder(); idCourant = id; }
+    courante = r; ecrire();
+  }
   function calculer(slide) {
-    feuille.textContent = '';
+    poser('', slide && slide.id);
     if (!slide || !slide.id || slide.classList.contains('editing') || slide.classList.contains('quiz-complot')) return;
     if (slide.id === 's-alpha' || slide.querySelector(EXCLUES)) return;
     void slide.offsetWidth;
@@ -962,7 +975,7 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
     var cx = borne(C.x + f * (c.x - C.x), ZONE.g + f * w / 2, ZONE.d - f * w / 2);
     var cy = borne(C.y + f * (c.y - C.y), ZONE.h + f * h / 2, ZONE.b - f * h / 2);
     var tx = Math.round(cx - C.x - f * (c.x - C.x)), ty = Math.round(cy - C.y - f * (c.y - C.y));
-    feuille.textContent = '#deck #' + CSS.escape(slide.id) + '.active:not(.editing){scale:' + f + ';translate:' + tx + 'px ' + ty + 'px;transform-origin:50% 50%}';
+    poser('#deck #' + CSS.escape(slide.id) + ':not(.editing){scale:' + f + ';translate:' + tx + 'px ' + ty + 'px;transform-origin:50% 50%}', slide.id);
   }
   function active() { return deck.querySelector('section.slide.active'); }
   var prevu = false;
@@ -983,7 +996,7 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
   window.addEventListener('resize', bientot);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(bientot);
   bientot();
-  window.Agrandir = { calculer: calculer, bientot: bientot, effacer: function () { feuille.textContent = ''; } };
+  window.Agrandir = { calculer: calculer, bientot: bientot, effacer: function () { var s = active(); if (s && s.id !== idCourant) { garder(); idCourant = s.id; } courante = ''; ecrire(); } };
 })();
 
 // Le jeu des 4 manières de débattre (27 novembre). Un clic sur l'étiquette d'un personnage fait défiler

@@ -469,9 +469,12 @@ html.vp-sans-telephone #deck .slide.quiz-complot:not(.editing) > .imgcard-full{g
 #deck .bc-fl{pointer-events:none!important;z-index:0}
 #deck .bc-fl svg{display:block;width:100%;height:100%;overflow:visible}
 #deck .bc-fl path{fill:none;stroke:var(--acc);stroke-width:9;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .5s ease;
-  marker-end:url(#bc-pointe);opacity:1;transform:none}
-#deck .bc-fl path.shown{stroke-dashoffset:0}
-#deck .bc-fl path.bc-rond{stroke:#2b6f93;stroke-width:22;marker-end:url(#bc-pointe2)}
+  marker-end:none;opacity:1;transform:none}
+#deck .bc-fl path.shown{stroke-dashoffset:0;marker-end:url(#bc-pointe);animation:bc-pointe-fin .5s linear both}
+@keyframes bc-pointe-fin{0%,90%{marker-end:none}100%{marker-end:url(#bc-pointe)}}
+@keyframes bc-pointe-fin2{0%,90%{marker-end:none}100%{marker-end:url(#bc-pointe2)}}
+#deck .bc-fl path.bc-rond{stroke:#2b6f93;stroke-width:22;marker-end:none}
+#deck .bc-fl path.bc-rond.shown{marker-end:url(#bc-pointe2);animation-name:bc-pointe-fin2}
 
 /* Valeurs politiques et complotisme (27 novembre) : une carte par résultat, la référence cliquable dessous. */
 #deck .lien-complot > h2{font-size:62px}
