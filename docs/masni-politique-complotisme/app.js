@@ -1468,9 +1468,11 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
   document.head.appendChild(st);
 
   var SVGNS = 'http://www.w3.org/2000/svg', uid = 0;
-  var ROLES = ['?', 'Orateur', 'Interlocuteur', 'Public'];
+  var ROLES = ['?', 'Orateur', 'Interlocuteur', 'Audience'];
   var TYPES = ['Monologue', 'Délibération', 'Compétition', 'Conflit'];
-  var VERT = '#3ecf8e', ROUGE = '#ff5c6c', BLANC = 'rgba(255,255,255,.85)';
+  var VERT = '#3ecf8e', ROUGE = '#ff5c6c', BLANC = 'rgba(255,255,255,.85)', JAUNE = '#ffd23f';
+  // un éclair (A~B) n'a pas de sens : A~B et B~A sont la même réponse
+  function norme(k) { if (k.indexOf('~') < 0) return k; var p = k.split('~').sort(); return p[0] + '~' + p[1]; }
 
   function fleches(w) { if (!w._ja) w._ja = { f: [] }; return w._ja.f; }
   function noeud(w, id) { return w.querySelector('.ja-noeud[data-id="' + id + '"]'); }
@@ -1515,14 +1517,33 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
       s.appendChild(h);
     }
   }
+  function eclair(s, a, b, coul, cle) {
+    var dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    var p = bord(a, ux, uy), q = bord(b, -ux, -uy), n = 7, pts = [];
+    for (var i = 0; i <= n; i++) {
+      var k = i / n, o = (i === 0 || i === n) ? 0 : (i % 2 ? 22 : -22);
+      pts.push((p.x + (q.x - p.x) * k - uy * o) + ',' + (p.y + (q.y - p.y) * k + ux * o));
+    }
+    var l = document.createElementNS(SVGNS, 'polyline');
+    l.setAttribute('points', pts.join(' ')); l.setAttribute('fill', 'none'); l.setAttribute('stroke', coul);
+    l.setAttribute('stroke-width', '9'); l.setAttribute('stroke-linejoin', 'round'); l.setAttribute('stroke-linecap', 'round');
+    s.appendChild(l);
+    if (cle) {
+      var h = document.createElementNS(SVGNS, 'line');
+      h.setAttribute('x1', p.x); h.setAttribute('y1', p.y); h.setAttribute('x2', q.x); h.setAttribute('y2', q.y);
+      h.setAttribute('stroke', 'transparent'); h.setAttribute('stroke-width', '60'); h.setAttribute('class', 'ed-ja-hit'); h.setAttribute('data-f', cle);
+      s.appendChild(h);
+    }
+  }
   function dessiner(w, temp) {
-    var s = svgDe(w); [].slice.call(s.querySelectorAll('line')).forEach(function (l) { l.remove(); });
-    var f = fleches(w), corr = w._ja.corr;
+    var s = svgDe(w); [].slice.call(s.querySelectorAll('line, polyline')).forEach(function (l) { l.remove(); });
+    var f = fleches(w).map(norme), corr = w._ja.corr && w._ja.corr.map(norme);
     var tout = f.slice(); if (corr) corr.forEach(function (x) { if (tout.indexOf(x) < 0) tout.push(x); });
     tout.forEach(function (k) {
-      var ab = k.split('>'), A = noeud(w, ab[0]), B = noeud(w, ab[1]); if (!A || !B) return;
+      var ab = k.split(/[>~]/), A = noeud(w, ab[0]), B = noeud(w, ab[1]); if (!A || !B) return;
       var dbl = tout.indexOf(ab[1] + '>' + ab[0]) >= 0, coul = BLANC, tir = false;
       if (corr) { var bon = corr.indexOf(k) >= 0, mis = f.indexOf(k) >= 0; coul = bon ? VERT : ROUGE; tir = bon && !mis; }
+      if (k.indexOf('~') > 0) { eclair(s, centre(A), centre(B), corr ? coul : JAUNE, corr ? null : k); return; }
       trait(s, centre(A), centre(B), dbl ? 16 : 0, coul, tir, corr ? null : k);
     });
     if (temp) trait(s, centre(temp.n), { x: temp.x, y: temp.y }, 0, BLANC, true, null);
@@ -1540,7 +1561,7 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
     if (w.getAttribute('data-mode') === 'theorie') {
       if (n.hasAttribute('data-ed-actif')) {
         n.removeAttribute('data-ed-actif');
-        w._ja.f = fleches(w).filter(function (k) { return k.split('>').indexOf(id) < 0; });
+        w._ja.f = fleches(w).filter(function (k) { return k.split(/[>~]/).indexOf(id) < 0; });
       } else n.setAttribute('data-ed-actif', '');
     } else {
       var r = ROLES[(ROLES.indexOf(n.getAttribute('data-ed-role') || '?') + 1) % ROLES.length];
@@ -1568,7 +1589,7 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
       }
       n.setAttribute('data-ed-verdict', ok ? 'ok' : 'ko'); if (!ok) tout = false;
     });
-    var corr = (w.getAttribute('data-bon-fleches') || '').split(',').filter(Boolean), f = fleches(w);
+    var corr = (w.getAttribute('data-bon-fleches') || '').split(',').filter(Boolean).map(norme), f = fleches(w).map(norme);
     if (corr.length !== f.length || corr.some(function (k) { return f.indexOf(k) < 0; })) tout = false;
     w._ja.corr = corr; dessiner(w);
     b.setAttribute('data-ed-fait', tout ? 'ok' : 'ko');
@@ -1623,7 +1644,13 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
     if (w) {
       if (valide(w)) return;
       var hit = e.target.closest('.ed-ja-hit');
-      if (hit) { var f = fleches(w), i = f.indexOf(hit.getAttribute('data-f')); if (i >= 0) f.splice(i, 1); dessiner(w); return; }
+      // 1er clic sur une flèche : elle devient un éclair ; clic sur un éclair : il s'efface
+      if (hit) {
+        var f = fleches(w), cle = hit.getAttribute('data-f'), i = -1;
+        f.forEach(function (x, n) { if (norme(x) === cle) i = n; });
+        if (i >= 0) { if (cle.indexOf('~') > 0) f.splice(i, 1); else { var ab = cle.split('>'); f.splice(i, 1); if (f.map(norme).indexOf(norme(ab[0] + '~' + ab[1])) < 0) f.push(ab[0] + '~' + ab[1]); } }
+        dessiner(w); return;
+      }
       var n = e.target.closest('.ja-noeud'); if (n) clicNoeud(w, n); return;
     }
     var c = e.target.closest('.choix-rhet'), cb = e.target.closest('.choix-rhet button');
