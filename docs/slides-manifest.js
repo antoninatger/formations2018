@@ -14816,7 +14816,7 @@ window.COURS_DIAPOS = {
    "formation": "masni-politique-complotisme",
    "kind": "simple",
    "attrsRaw": "class=\"slide\" id=\"masni-c1-wakefield-une\"",
-   "contentHtml": "\n    <div class=\"imgcard-full\" data-pose=\"\" data-off-x=\"334.39\" data-off-y=\"121.15\" style=\"left:33.439%;top:12.115%\"><img src=\"../medias/images/masni-wakefield-une.jpg\" alt=\"Une de presse sur l’affaire Wakefield\" loading=\"lazy\"></div>\n  "
+   "contentHtml": "\n    <div class=\"imgcard-full\" data-pose=\"\" data-off-x=\"250\" data-off-y=\"130\" style=\"left:25%;top:13%\"><img src=\"../medias/images/masni-wakefield.jpg\" alt=\"Andrew Wakefield\" loading=\"lazy\"></div>\n  "
   },
   {
    "id": "masni-politique-complotisme#masni-c1-propriete-cognitive",
@@ -16876,11 +16876,11 @@ window.COURS_DIAPOS = {
   },
   {
    "id": "masni-politique-complotisme#masni-c5-six-categories",
-   "titre": "Cinq catégories",
+   "titre": "Six catégories",
    "formation": "masni-politique-complotisme",
    "kind": "simple",
    "attrsRaw": "class=\"slide\" id=\"masni-c5-six-categories\"",
-   "contentHtml": "\n    <h2 data-pose=\"\" data-off-x=\"431.76\" data-off-y=\"110.13\" style=\"left:43.176%;top:11.013%\"><span class=\"t-fr\">Cinq catégories</span><span class=\"t-en\" hidden=\"\"></span></h2><div class=\"pv-tuiles\" data-pose=\"\" data-off-x=\"80\" data-off-y=\"240\" style=\"left:8%;top:24%;width:84%;max-width:none\"><div class=\"pv-tuile step\" data-order=\"1\"><span class=\"pv-ti\">🏛️</span><span class=\"t-fr\">Malversation gouvernementale.</span><span class=\"t-en\" hidden=\"\"></span></div><div class=\"pv-tuile step\" data-order=\"2\"><span class=\"pv-ti\">🌍</span><span class=\"t-fr\">Malveillance globale.</span><span class=\"t-en\" hidden=\"\"></span></div><div class=\"pv-tuile step\" data-order=\"3\"><span class=\"pv-ti\">👽</span><span class=\"t-fr\">Dissimulation extraterrestre.</span><span class=\"t-en\" hidden=\"\"></span></div><div class=\"pv-tuile step\" data-order=\"4\"><span class=\"pv-ti\">💊</span><span class=\"t-fr\">Bien-être personnel.</span><span class=\"t-en\" hidden=\"\"></span></div><div class=\"pv-tuile step\" data-order=\"5\"><span class=\"pv-ti\">📰</span><span class=\"t-fr\">Contrôle de l’information.</span><span class=\"t-en\" hidden=\"\"></span></div></div>\n  "
+   "contentHtml": "\n    <h2 data-pose=\"\" data-off-x=\"431.76\" data-off-y=\"110.13\" style=\"left:43.176%;top:11.013%\"><span class=\"t-fr\">Six catégories</span><span class=\"t-en\" hidden=\"\"></span></h2><div class=\"pv-tuiles\" data-pose=\"\" data-off-x=\"80\" data-off-y=\"240\" style=\"left:8%;top:24%;width:84%;max-width:none\"><div class=\"pv-tuile step\" data-order=\"1\"><span class=\"pv-ti\">🏛️</span><span class=\"t-fr\">Malversation gouvernementale.</span><span class=\"t-en\" hidden=\"\"></span></div><div class=\"pv-tuile step\" data-order=\"2\"><span class=\"pv-ti\">🌍</span><span class=\"t-fr\">Malveillance globale.</span><span class=\"t-en\" hidden=\"\"></span></div><div class=\"pv-tuile step\" data-order=\"3\"><span class=\"pv-ti\">👽</span><span class=\"t-fr\">Dissimulation extraterrestre.</span><span class=\"t-en\" hidden=\"\"></span></div><div class=\"pv-tuile step\" data-order=\"4\"><span class=\"pv-ti\">💊</span><span class=\"t-fr\">Bien-être personnel.</span><span class=\"t-en\" hidden=\"\"></span></div><div class=\"pv-tuile step\" data-order=\"5\"><span class=\"pv-ti\">📰</span><span class=\"t-fr\">Contrôle de l’information.</span><span class=\"t-en\" hidden=\"\"></span></div><div class=\"pv-tuile step\" data-order=\"6\"><span class=\"pv-ti\">👥</span><span class=\"t-fr\">Complot des minorités, par exemple « le grand remplacement » <small>(Nera)</small>.</span><span class=\"t-en\" hidden=\"\"></span></div></div>\n  <div class=\"speaker-notes\" hidden=\"\">Les cinq premières catégories viennent de Brotherton et al. (2013) ; le complot des minorités vient des travaux de Kenzo Nera.</div>\n  "
   },
   {
    "id": "masni-politique-complotisme#masni-c5-politiciens-partout",
