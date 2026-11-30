@@ -390,7 +390,14 @@ html.vp-sans-telephone #deck .slide.quiz-complot:not(.editing) > .imgcard-full{g
    Antonin : « ils peuvent commenter la slide 28, mais des textes plus gros ». */
 #deck #masni-c1-caracteristiques:not(.editing) > h2{font-size:54px;line-height:1.12;left:8%!important;width:84%;max-width:none;text-align:center}
 #deck #masni-c1-caracteristiques:not(.editing) > .wreponse{width:1100px;left:21.4%!important;top:30%!important;
-  max-height:640px;overflow:auto;padding:22px 26px}
+  max-height:780px;overflow:auto;padding:22px 26px}
+/* 30 novembre, Antonin : « parfois le texte déborde quand je suis sur écran large ». Avec
+   beaucoup de réponses, la liste défile vers le bas et la rangée du haut apparaissait coupée
+   sous la barre de saisie. La liste est plus haute, et le haut s'estompe quand elle a défilé
+   (attribut data-ed-defile posé par app.js, jamais enregistré). */
+#deck #masni-c1-caracteristiques:not(.editing) .wreponse-lignes{max-height:380px}
+#deck #masni-c1-caracteristiques:not(.editing) .wreponse-lignes[data-ed-defile]{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70px);mask-image:linear-gradient(to bottom,transparent 0,#000 70px)}
 #deck #masni-c1-caracteristiques:not(.editing) .wreponse-saisie{font-size:30px;padding:10px 16px}
 #deck #masni-c1-caracteristiques:not(.editing) .wreponse-valider,
 #deck #masni-c1-caracteristiques:not(.editing) .wreponse-manquantes{font-size:28px;padding:8px 20px}

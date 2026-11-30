@@ -1670,3 +1670,25 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
     if (q) { var k = +(q.getAttribute('data-ed-etape') || 0); if (k < 2) q.setAttribute('data-ed-etape', String(k + 1)); }
   }, true);
 })();
+
+// Diapo 27, « Quelles sont les caractéristiques d'une théorie du complot ? » (30 novembre).
+// Antonin : « parfois le texte déborde quand je suis sur écran large ». Quand la liste des
+// réponses a défilé, son haut s'estompe (attribut data-ed-defile, voir index.html ; un attribut et non une classe « ed- », qui ferait retirer la liste entière à l'enregistrement) au lieu de
+// montrer une rangée coupée net sous la barre de saisie.
+(function () {
+  function suivre(l) {
+    if (l._edDefile) return;
+    l._edDefile = true;
+    var maj = function () { l.toggleAttribute('data-ed-defile', l.scrollTop > 2); };
+    l.addEventListener('scroll', maj, { passive: true });
+    new MutationObserver(function () { requestAnimationFrame(maj); }).observe(l, { childList: true });
+    maj();
+  }
+  function brancher() {
+    var l = document.querySelector('#masni-c1-caracteristiques .wreponse-lignes');
+    if (l) suivre(l);
+  }
+  brancher();
+  document.addEventListener('DOMContentLoaded', brancher);
+  setTimeout(brancher, 1500);
+})();
