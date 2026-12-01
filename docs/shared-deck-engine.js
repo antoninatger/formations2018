@@ -1854,6 +1854,41 @@ function createDeckEngine(config) {
       appliquerSorties(s);
     });
 
+    // Vignettes qui se retournent (Antonin, 1er décembre : « fais A et B ») : une diapo qui
+    // porte au moins une carte à retourner sort sur DEUX pages qui se suivent. Page A : la
+    // diapo telle qu'elle est, toutes ses cartes sur leur recto. Page B : une copie de la
+    // diapo, posée juste après elle, toutes ses cartes sur leur dernière face (le verso ;
+    // la dernière quand il y en a trois ou plus). Le reste de la diapo est le même sur les
+    // deux pages (étapes révélées, encadrés ouverts). La copie n'existe que le temps de
+    // l'impression ; elle n'entre ni dans la liste des diapos ni dans le fichier.
+    const facesDe = inner => Array.from(inner.children).filter(f => f.classList.contains('retourne-face'));
+    const aDeuxPages = s => Array.from(s.querySelectorAll(SEL_RETOURNE + ' > .retourne-inner')).some(inner => facesDe(inner).length > 1)
+      || !!s.querySelector('.flip-card');
+    const pages = [];        // les pages, dans l'ordre : chaque diapo, suivie de sa copie B
+    const copiesB = [];
+    const pagesA = new Set();
+    const flipsRetournes = [];   // cartes « flip » des widgets retournées à l'écran, à reposer après
+    aImprimer.forEach(s => {
+      pages.push(s);
+      if (!aDeuxPages(s)) return;
+      const copie = s.cloneNode(true);
+      copie.setAttribute('data-ed-copie-b', '');
+      copie.setAttribute('aria-hidden', 'true');
+      // cloneNode ne recopie pas le dessin d'un canvas : on le repeint.
+      const toilesA = s.querySelectorAll('canvas');
+      copie.querySelectorAll('canvas').forEach((c, n) => {
+        try { c.getContext('2d').drawImage(toilesA[n], 0, 0); } catch (e) { /* toile vide */ }
+      });
+      s.after(copie);
+      pages.push(copie);
+      copiesB.push(copie);
+      pagesA.add(s);
+      // Page A : les cartes « flip » des widgets sur leur recto.
+      s.querySelectorAll('.flip-card.flipped').forEach(c => { c.classList.remove('flipped'); flipsRetournes.push(c); });
+      // Page B : sur leur verso.
+      copie.querySelectorAll('.flip-card').forEach(c => c.classList.add('flipped'));
+    });
+
     // Phrase invisible (29 novembre) : une formation peut définir, dans son app.js,
     // window.PHRASE_INVISIBLE_PDF (un texte, ou une liste de textes). Elle est alors posée
     // sur CHAQUE page du PDF, en vrai texte (sélectionnable, lu par un outil qui extrait le
@@ -1863,7 +1898,7 @@ function createDeckEngine(config) {
       .map(t => String(t).trim()).filter(Boolean);
     const blocsInvisibles = [];
     if (phrasesInvisibles.length) {
-      aImprimer.forEach(s => {
+      pages.forEach(s => {
         const bloc = document.createElement('div');
         bloc.className = 'ed-phrase-invisible';
         bloc.setAttribute('aria-hidden', 'true');
@@ -1873,16 +1908,18 @@ function createDeckEngine(config) {
       });
     }
 
-    // Les cartes à retourner s'impriment sur leur VERSO (Antonin, 28 septembre : « mets
-    // uniquement verso ») — c'est l'état final de la carte, comme les étapes révélées. Une
-    // carte à trois faces ou plus montre sa dernière. La carte garde sa taille et sa place :
-    // on ne fait que choisir laquelle de ses faces est visible, rien ne bouge autour.
+    // Quelle face de chaque carte se voit. Page A (la diapo elle-même) : le recto. Page B
+    // (sa copie) et toute autre diapo : la dernière face, l'état final de la carte, comme
+    // les étapes révélées (c'était la seule page avant le 1er décembre : « mets uniquement
+    // verso », 28 septembre). La carte garde sa taille et sa place : on ne fait que choisir
+    // laquelle de ses faces est visible, rien ne bouge autour.
     const facesMarquees = [];
-    aImprimer.forEach(s => {
+    pages.forEach(s => {
+      const recto = pagesA.has(s);
       s.querySelectorAll(SEL_RETOURNE + ' > .retourne-inner').forEach(inner => {
-        const faces = Array.from(inner.children).filter(f => f.classList.contains('retourne-face'));
+        const faces = facesDe(inner);
         faces.forEach((f, n) => {
-          if (n === faces.length - 1) return;
+          if (n === (recto ? 0 : faces.length - 1)) return;
           f.setAttribute('data-ed-face-cachee', '');
           facesMarquees.push(f);
         });
@@ -1918,6 +1955,9 @@ function createDeckEngine(config) {
       + 'html.ed-impression .retourne-inner{transform:none!important;transform-style:flat!important}\n'
       + 'html.ed-impression .retourne-inner>.retourne-face{transform:none!important}\n'
       + 'html.ed-impression .retourne-inner>.retourne-face[data-ed-face-cachee]{display:none!important}\n'
+      // La face choisie se voit, même si la carte n'a pas été retournée à l'écran (sans
+      // ceci, un verso jamais retourné restait caché : page blanche à la place de la carte).
+      + 'html.ed-impression .retourne-inner>.retourne-face:not([data-ed-face-cachee]){visibility:visible!important}\n'
       // Meme defaut, meme remede pour les cartes « flip » des widgets : la face visible a
       // l'ecran, et elle seule.
       + 'html.ed-impression .flip-inner,html.ed-impression .flip-back{transform:none!important}\n'
@@ -1939,6 +1979,8 @@ function createDeckEngine(config) {
       feuille.remove();
       reveles.forEach(([el, classe]) => el.classList.remove(classe));
       blocsInvisibles.forEach(b => b.remove());
+      copiesB.forEach(c => c.remove());
+      flipsRetournes.forEach(c => c.classList.add('flipped'));
       facesMarquees.forEach(f => f.removeAttribute('data-ed-face-cachee'));
       aImprimer.forEach(s => {
         s.removeAttribute('data-ed-imprimer');
@@ -1950,7 +1992,7 @@ function createDeckEngine(config) {
     };
 
     try {
-      await Promise.all([imagesChargees(aImprimer), premieresImagesDesVideos(aImprimer)]);
+      await Promise.all([imagesChargees(pages), premieresImagesDesVideos(pages)]);
       html.classList.add('ed-impression');
       // Deux images d'écran : que la feuille et les étapes révélées soient bien posées
       // avant que le navigateur ne fige la mise en page pour l'impression.
