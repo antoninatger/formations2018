@@ -1693,3 +1693,46 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
   document.addEventListener('DOMContentLoaded', brancher);
   setTimeout(brancher, 1500);
 })();
+
+
+// Diapos 280 et suivantes (1er décembre). Antonin : « à partir de 280 possibilité de voter en
+// ligne téléphone ou ordi ». En mode 📱 Téléphones ou 💻 PC, ces diapos posent leur question au
+// public ; les résultats s'affichent dans le cadre du vote éclair. Rien n'est ajouté sur les diapos.
+//  - les exemples « .choix-rhet » (le tapis, l'avocat) : les 4 manières ; après la bascule du
+//    texte (data-ed-bascule), c'est une nouvelle question, remise à zéro ;
+//  - « Endogroupe ou exogroupe ? » : une question par message (le 2e dès qu'il apparaît) ;
+//  - « Et celui-ci ? » (la reine Margot) : valide ou pas.
+(function () {
+  var TYPES = ['Monologue', 'Délibération', 'Compétition', 'Conflit'];
+  function montre(slide, n) {
+    var el = slide.querySelector('.step[data-order="' + n + '"]');
+    return !!(el && el.classList.contains('shown'));
+  }
+  window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
+    function (slide) {
+      if (!slide.querySelector('.choix-rhet')) return null;
+      var apres = slide.hasAttribute('data-ed-bascule');
+      return { cle: 'maniere' + (apres ? '-2' : ''), type: 'choix',
+        titre: 'Monologue, délibération, compétition ou conflit ?', options: TYPES };
+    },
+    function (slide) {
+      if (slide.id !== 'masni-c4-endo-exo') return null;
+      var n = montre(slide, 2) ? 2 : 1;
+      return { cle: 'endo-exo-' + n, type: 'choix', titre: 'Message ' + n + ' : endogroupe ou exogroupe ?',
+        options: ['Endogroupe', 'Exogroupe'] };
+    },
+    function (slide) {
+      if (slide.id !== 'masni-c4-syllogisme-faux') return null;
+      return { cle: 'syllogisme', type: 'choix', titre: 'Ce raisonnement est-il valide ?', options: ['Valide', 'Pas valide'] };
+    }
+  ]);
+  // La bascule ne change qu'un attribut data-ed-* : on prévient le vote qu'il doit relire la question.
+  // (Sur window : le jeu des acteurs y arrête la propagation du clic.)
+  window.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.ex-bascule')) return;
+    setTimeout(function () {
+      var d = document.getElementById('deck');
+      if (d) d.dispatchEvent(new Event('input'));
+    }, 30);
+  }, true);
+})();
