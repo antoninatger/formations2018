@@ -111,7 +111,54 @@ function createDeckEngine(config) {
     if (!(contenir > 0.05)) return 1;
     if (!document.fullscreenElement) return contenir;
     const remplir = Math.max(window.innerWidth / W, window.innerHeight / H);
-    return Math.min(remplir, contenir * REMPLISSAGE_MAX);
+    // 1er decembre, Antonin : « quand je mets en plein ecran, sur mon ordinateur, le texte
+    // deborde de l'ecran […] au mieux y'a aucune marge et parfois ca mord ». Le remplissage
+    // du 22 septembre rognait les bords pour TOUTES les diapos, y compris celles dont le
+    // texte va d'un bord a l'autre (les deux colonnes de « Resultats », par exemple). On ne
+    // grossit plus que jusqu'au point ou le contenu de la diapo en cours garde une marge
+    // (MARGE_PLEIN_ECRAN de chaque cote) : une diapo aeree grossit toujours autant, une
+    // diapo pleine reste « ajustee », jamais rognee.
+    const ext = etendueDuContenu(W, H);
+    let k = Math.min(remplir, contenir * REMPLISSAGE_MAX);
+    if (ext) {
+      const mx = window.innerWidth * MARGE_PLEIN_ECRAN, my = window.innerHeight * MARGE_PLEIN_ECRAN;
+      if (ext.dx > 0) k = Math.min(k, (window.innerWidth / 2 - mx) / ext.dx);
+      if (ext.dy > 0) k = Math.min(k, (window.innerHeight / 2 - my) / ext.dy);
+    }
+    return Math.max(contenir, k);
+  }
+  const MARGE_PLEIN_ECRAN = 0.025;
+  // Jusqu'ou va le contenu de la diapo en cours, en unites de toile, compte depuis le
+  // centre de la toile (dx a gauche ou a droite, le plus grand des deux ; dy de meme).
+  // Les etapes pas encore montrees comptent (elles sont la, transparentes) : l'echelle ne
+  // saute donc pas au fil des clics. On ne descend pas dans un bloc qui coupe ou fait
+  // defiler son contenu : c'est le bloc qui compte. Les fonds pleine diapo et les elements
+  // « ed- » ne comptent pas.
+  function etendueDuContenu(W, H) {
+    const slide = deckEl && deckEl.querySelector('.slide.active');
+    if (!slide) return null;
+    const dr = deckEl.getBoundingClientRect();
+    const k = dr.width / W;
+    if (!(k > 0)) return null;
+    const cx = dr.left + dr.width / 2, cy = dr.top + dr.height / 2;
+    let dx = 0, dy = 0;
+    const visiter = el => {
+      for (const c of el.children) {
+        if (typeof c.className === 'string' && /(^|\s)ed-/.test(c.className)) continue;
+        if (c.hidden || c.classList.contains('speaker-notes')) continue;
+        const cs = getComputedStyle(c);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+        const r = c.getBoundingClientRect();
+        const plein = r.width >= dr.width * 0.95 && r.height >= dr.height * 0.85;
+        if (r.width > 1 && r.height > 1 && !plein) {
+          dx = Math.max(dx, Math.abs(r.left - cx), Math.abs(r.right - cx));
+          dy = Math.max(dy, Math.abs(r.top - cy), Math.abs(r.bottom - cy));
+        }
+        if (cs.overflowX === 'visible' && cs.overflowY === 'visible' && cs.display !== 'contents' || plein || cs.display === 'contents') visiter(c);
+      }
+    };
+    visiter(slide);
+    return { dx: dx / k, dy: dy / k };
   }
   function ajusterToile() {
     const ajuste = ajustementDeLaToile();
@@ -1960,6 +2007,14 @@ function createDeckEngine(config) {
         s.querySelectorAll('video').forEach(v => { v._essaiLecture = false; v._dejaJouee = false; });
       }
     });
+    // Plein ecran : l'echelle depend du contenu de la diapo (voir ajustementDeLaToile).
+    // Certaines diapos se mettent en place un peu apres l'arrivee (app.js, images) : on
+    // remesure deux fois ensuite.
+    if (document.fullscreenElement && !zoomSalle) {
+      const n = numeroRendu;
+      requestAnimationFrame(ajusterToile);
+      [300, 1000].forEach(t => setTimeout(() => { if (n === numeroRendu && !zoomSalle) ajusterToile(); }, t));
+    }
     // Les points seuls : depuis que la barre porte aussi deux chevrons et une étiquette,
     // compter les ENFANTS de #dots décalait la pastille active d'un cran.
     Array.from(dotsEl.querySelectorAll('.dot')).forEach((d, idx) => d.classList.toggle('active', idx === i));
