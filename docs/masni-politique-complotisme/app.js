@@ -1736,3 +1736,82 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
     }, 30);
   }, true);
 })();
+
+
+// Suite des votes 280+ (1er décembre). Antonin a dit oui aux trois propositions :
+//  - exercices Ethos / Logos / Pathos (rh-exo-*) : trois cases à remplir ; chaque argument
+//    s'affiche sous sa case ;
+//  - « Les adolescents qui écoutent du rock… » : réponse libre, affichée en bas de la diapo ;
+//  - « Cinq affirmations, deux camps » : un vote par affirmation (la dernière apparue) ;
+//    « Un même évènement, deux complots » : un vote sur les deux versions.
+// Les réponses vont dans des zones « ed- », jamais enregistrées ; un clic sur une réponse l'efface.
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '.slide .ed-v35{display:flex;flex-wrap:wrap;gap:6px 8px;align-content:flex-start;overflow:hidden}' +
+    '.slide .riddle-box:has(.ed-v35){height:auto!important;max-height:none!important;overflow:visible!important}' +
+    '.slide .riddle-box .ed-v35{margin-top:10px;max-height:190px}' +
+    '.slide>.ed-v35{position:absolute;left:8%;top:80%;width:84%;height:17%;justify-content:center;z-index:3}' +
+    '.slide .ed-v35 span{background:rgba(255,255,255,.94);color:#14161c;border-radius:12px;padding:5px 12px;' +
+    "font:600 18px/1.3 'Nunito',sans-serif;cursor:pointer;animation:edV35 .35s ease}" +
+    '@keyframes edV35{from{opacity:0;transform:translateY(8px)}}' +
+    '.slide.editing .ed-v35{display:none}';
+  document.head.appendChild(st);
+  function zone(parent) {
+    var z = parent.querySelector(':scope > .ed-v35');
+    if (!z) {
+      z = document.createElement('div');
+      z.className = 'ed-v35';
+      z.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var s = e.target.closest('span');
+        if (s && window.VotePublic && window.VotePublic.masquer) { window.VotePublic.masquer(s.textContent); s.remove(); }
+      });
+      parent.appendChild(z);
+    }
+    return z;
+  }
+  function remplir(z, mots) {
+    z.textContent = '';
+    mots.slice().reverse().forEach(function (x) {
+      var s = document.createElement('span'); s.textContent = x.mot; z.appendChild(s);
+    });
+  }
+  function dernierMontre(slide) {
+    var n = 0;
+    slide.querySelectorAll('.step.shown[data-order]').forEach(function (el) { n = Math.max(n, +el.getAttribute('data-order') || 0); });
+    return n;
+  }
+  function texte(el) { return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
+    function (slide) {
+      if (!/^rh-exo-/.test(slide.id)) return null;
+      var boites = Array.prototype.slice.call(slide.querySelectorAll('.riddle-box'));
+      if (!boites.length) return null;
+      var champs = boites.map(function (b) { return texte(b.querySelector('.q .t-fr') || b.querySelector('.q')); });
+      return { cle: 'arguments', titre: 'Vos arguments', champs: champs,
+        afficher: function (m) {
+          var mots = (m && m.mots) || [];
+          boites.forEach(function (b, i) {
+            remplir(zone(b), mots.filter(function (x) { return (x.champ || 0) === i; }));
+          });
+        } };
+    },
+    function (slide) {
+      if (slide.id !== 'masni-c4-rock-metal') return null;
+      return { cle: 'cloche', type: 'textes', titre: 'Qu’est-ce qui cloche dans ce raisonnement ?',
+        afficher: function (m) { remplir(zone(slide), (m && m.mots) || []); } };
+    },
+    function (slide) {
+      if (slide.id !== 'masni-c5-affirmations-us') return null;
+      var n = Math.max(1, dernierMontre(slide));
+      var aff = texte(slide.querySelector('.step[data-order="' + n + '"] .t-fr'));
+      return { cle: 'camp-' + n, type: 'choix', titre: aff + ' Quel camp y croit le plus ?', options: ['Démocrates', 'Républicains'] };
+    },
+    function (slide) {
+      if (slide.id !== 'masni-c5-attentat-trump') return null;
+      return { cle: 'attentat', type: 'choix', titre: 'Et vous, vous en pensez quoi ?',
+        options: ['Un coup des Républicains', 'Un coup des Démocrates', 'Ni l’un ni l’autre'] };
+    }
+  ]);
+})();
