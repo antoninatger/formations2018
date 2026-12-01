@@ -766,7 +766,8 @@ window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
   window.VOTE_QUESTIONS = (window.VOTE_QUESTIONS || []).concat([
     function (slide) {
       if (!slide.matches('.mo-leviers[data-bonnes]')) return null;
-      return { cle: 'levier-' + slide.id, type: 'choix', titre: 'Quel levier est utilisé ici ?', options: NOMS };
+      // 1er décembre : Antonin, « possibilité de voter sur plusieurs choix » : chacun coche autant de leviers qu'il veut.
+      return { cle: 'levier-' + slide.id, type: 'selection', titre: 'Quel levier est utilisé ici ?', options: NOMS };
     }
   ]);
 })();
