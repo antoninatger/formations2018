@@ -114,6 +114,16 @@ h1,h2,h3,.brand{font-family:'Baloo 2','Nunito',sans-serif}
    sort du plein ecran par Echap comme partout. L’attribut est pose par le moteur
    (refreshFullscreenLabel), pas par :fullscreen — voir le commentaire la-bas. */
 :root[data-plein-ecran] #topbar{display:none}
+/* Sortie du plein ecran a la souris ou au doigt (2 decembre). Antonin : « un bouton pour
+   quitter le mode d'ecran [...] et pas devoir passer par le clavier ». Le bandeau parti,
+   ce rond prend sa place en haut a droite, seulement en plein ecran. Discret pour la
+   salle, net au survol ; 44 px pour le doigt. Pose par le moteur, hors du #deck. */
+#sortie-plein-ecran{display:none}
+:root[data-plein-ecran] #sortie-plein-ecran{display:flex;position:fixed;top:12px;right:14px;z-index:2147483646;
+  width:44px;height:44px;padding:0;align-items:center;justify-content:center;border-radius:50%;
+  background:rgba(17,24,39,.72);color:#fff;border:1px solid rgba(255,255,255,.28);cursor:pointer;
+  opacity:.4;transition:opacity .15s,background .15s;-webkit-tap-highlight-color:transparent}
+:root[data-plein-ecran] #sortie-plein-ecran:hover,:root[data-plein-ecran] #sortie-plein-ecran:focus-visible{opacity:1;background:#22d3ee;color:#04121a;border-color:#22d3ee}
 
 #topbar .brand{font-size:1.05rem;font-weight:800;color:var(--acc)}
 #topbar .tools{display:flex;gap:10px;align-items:center}

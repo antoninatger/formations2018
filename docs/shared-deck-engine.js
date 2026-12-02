@@ -2907,8 +2907,47 @@ function createDeckEngine(config) {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen();
       else document.exitFullscreen();
     });
+    poserSortiePleinEcranGlobal();
     document.addEventListener('fullscreenchange', refreshFullscreenLabel);
     refreshFullscreenLabel();
+  }
+
+  // ── Quitter le plein ecran a la souris ou au doigt (2 decembre) ─────────────────────
+  // Antonin : « un bouton pour quitter le mode d'ecran quand je projette [...] et pas
+  // devoir passer par le clavier en permanence ». En plein ecran, le bandeau s'efface
+  // (12 septembre) et emporte son bouton : il ne restait qu'Echap. Ce bouton-ci vit HORS
+  // du #deck, sur <body> : buildCleanClone ne le voit jamais, aucune diapo ne le porte.
+  // Il ne s'affiche que sous :root[data-plein-ecran] (shared-deck.css), discret tant
+  // qu'on ne le survole pas. Le plein ecran d'une illusion a deja sa propre sortie
+  // (ed-sortie-plein-ecran) : le navigateur ne peint alors que l'illusion.
+  function poserSortiePleinEcranGlobal() {
+    if (!document.body || document.getElementById('sortie-plein-ecran')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'sortie-plein-ecran';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" '
+      + 'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/></svg>';
+    const etiqueter = () => {
+      const t = LANG === 'en' ? 'Exit fullscreen' : 'Quitter le plein écran';
+      btn.title = t;
+      btn.setAttribute('aria-label', t);
+    };
+    etiqueter();
+    languageListeners.push(etiqueter);
+    // Le geste s'arrete au bouton : un clic dans la page fait parfois avancer la diapo.
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(type =>
+      btn.addEventListener(type, ev => ev.stopPropagation(), { passive: true }));
+    btn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      btn.blur();
+      if (document.fullscreenElement) {
+        const sortie = document.exitFullscreen();
+        if (sortie && sortie.catch) sortie.catch(() => {});
+      }
+    });
+    document.body.appendChild(btn);
   }
 
   function refreshFullscreenLabel() {
