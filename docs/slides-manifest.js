@@ -9124,11 +9124,11 @@ window.COURS_DIAPOS = {
   },
   {
    "id": "formation-raisonnements-fallacieux#custom-1796134185956-9h4kg",
-   "titre": "https://www.youtube.com/watch?v=gKnrMxHdQ4w&t=36s",
+   "titre": "Nicolas Sarkozy, président des Républicains, le 3 février 2016, lors d'une journ",
    "formation": "formation-raisonnements-fallacieux",
    "kind": "simple",
    "attrsRaw": "class=\"slide custom-slide\" id=\"custom-1796134185956-9h4kg\" data-serie=\"group_7d897318-838f-4da3-a154-afb2daf8ad2c\"",
-   "contentHtml": "<p class=\"lead taille-l\" style=\"\"><span class=\"t-fr\">https://www.youtube.com/watch?v=gKnrMxHdQ4w&amp;t=36s</span><span class=\"t-en\" hidden=\"\"></span></p>"
+   "contentHtml": "<div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"200\" data-off-y=\"180\" style=\"left:20%;top:18%;width:60%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2016-02-03-sarkozy-paquet-neutre-bouteille-de-vin.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div><div class=\"speaker-notes\" hidden=\"\">Nicolas Sarkozy, président des Républicains, le 3 février 2016, lors d'une journée consacrée à la ruralité : « Si nous acceptions le paquet neutre, dans six mois, on vous proposera la bouteille de vin neutre », « la fin de nos terroirs ». Extrait de BFMTV (https://www.youtube.com/watch?v=gKnrMxHdQ4w).</div>"
   },
   {
    "id": "formation-raisonnements-fallacieux#s19-2",
@@ -9193,6 +9193,22 @@ window.COURS_DIAPOS = {
    "kind": "simple",
    "attrsRaw": "class=\"slide short\" id=\"s25\" data-serie=\"serie_0c9f26b7-8519-454b-abd6-35eea94b0dec\"",
    "contentHtml": "\n  <p class=\"kicker\" data-pose=\"\" data-off-x=\"478.22\" data-off-y=\"379.46\" style=\"left:47.822%;top:37.946%\"><span class=\"t-fr\">Sophisme</span><span class=\"t-en\" hidden=\"\">Fallacy</span></p>\n  <h2 data-pose=\"\" data-off-x=\"376.54\" data-off-y=\"410.3\" style=\"left:37.654%;top:41.03%\"><span class=\"t-fr\">Le sophisme du juste milieu</span><span class=\"t-en\" hidden=\"\">The middle ground fallacy</span></h2>\n  <p class=\"lead\" data-pose=\"\" data-off-x=\"351.14\" data-off-y=\"478.58\" style=\"left:35.114%;top:47.858%\"><span class=\"t-fr\">Considérer que la solution intermédiaire est toujours la plus juste.</span><span class=\"t-en\" hidden=\"\">Assuming the middle-ground solution is always the fairest one.</span></p>\n  <div class=\"quote-block\" data-pose=\"\" data-off-x=\"333.77\" data-off-y=\"534.44\" style=\"left:33.377%;top:53.444%\"><span class=\"t-fr\">Maintien de l'esclavage, ou abolition totale de l'esclavage ? Le « compromis » entre les deux n'est pas plus juste que l'une des deux positions.</span><span class=\"t-en\" hidden=\"\">Keep slavery, or abolish it entirely? The \"compromise\" between the two is no fairer than either position.</span></div>\n"
+  },
+  {
+   "id": "formation-raisonnements-fallacieux#s-motte-castrale",
+   "titre": "Le sophisme de la motte castrale",
+   "formation": "formation-raisonnements-fallacieux",
+   "kind": "simple",
+   "attrsRaw": "class=\"slide\" id=\"s-motte-castrale\" data-serie=\"serie_44e91b12-2564-44a0-b245-0f4629554a93\"",
+   "contentHtml": "\n  <p class=\"kicker\" data-pose=\"\" data-off-x=\"478.22\" data-off-y=\"110.13\" style=\"left:47.822%;top:11.013%\"><span class=\"t-fr\">Sophisme</span><span class=\"t-en\" hidden=\"\">Fallacy</span></p>\n  <h2 data-pose=\"\" data-off-x=\"330\" data-off-y=\"140.97\" style=\"left:33%;top:14.097%\"><span class=\"t-fr\">Le sophisme de la motte castrale</span><span class=\"t-en\" hidden=\"\">The motte-and-bailey fallacy</span></h2>\n  <p class=\"lead\" data-pose=\"\" data-off-x=\"302.6\" data-off-y=\"209.25\" style=\"left:30.26%;top:20.925%\"><span class=\"t-fr\">Défendre une position audacieuse et contestable, puis, quand elle est attaquée, se replier sur une position bien plus modeste et facile à défendre, en faisant comme si c'était la même.</span><span class=\"t-en\" hidden=\"\">Defending a bold, contestable position, then, when it is challenged, retreating to a far more modest and easily defended one, as if it were the same.</span></p>\n  <div class=\"speaker-notes\" hidden=\"\">Le nom vient des châteaux médiévaux : la basse-cour, agréable mais difficile à défendre (la position audacieuse), et la motte, une butte fortifiée où l'on se réfugie quand on est attaqué (la position modeste). Le concept a été proposé par le philosophe Nicholas Shackel en 2005.</div>\n"
+  },
+  {
+   "id": "formation-raisonnements-fallacieux#s-motte-castrale-videos",
+   "titre": "À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décem",
+   "formation": "formation-raisonnements-fallacieux",
+   "kind": "simple",
+   "attrsRaw": "class=\"slide\" id=\"s-motte-castrale-videos\" data-serie=\"serie_44e91b12-2564-44a0-b245-0f4629554a93\"",
+   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"100.00\" data-off-y=\"250\" style=\"left:10.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-01-panot-besancon-grands-parents-noel.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"520.00\" data-off-y=\"250\" style=\"left:52.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-03-panot-convaincre-parents-grands-parents.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décembre 2026 (« si ça fonctionne sur un vote au Sénat, ça fonctionne aussi pour un vote pour le pays »). À droite, le repli sur la motte : sa vidéo publiée sur X le 3 décembre 2026 (« j'appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents… je ne dis pas de ne plus aller voir »).</div>\n"
   },
   {
    "id": "formation-raisonnements-fallacieux#rf-gruyere",
@@ -16804,11 +16820,11 @@ window.COURS_DIAPOS = {
   },
   {
    "id": "masni-politique-complotisme#custom-1796134185956-9h4kg",
-   "titre": "https://www.youtube.com/watch?v=gKnrMxHdQ4w&t=36s",
+   "titre": "Nicolas Sarkozy, président des Républicains, le 3 février 2016, lors d'une journ",
    "formation": "masni-politique-complotisme",
    "kind": "simple",
    "attrsRaw": "class=\"slide custom-slide\" id=\"custom-1796134185956-9h4kg\" data-serie=\"group_7d897318-838f-4da3-a154-afb2daf8ad2c\"",
-   "contentHtml": "<p class=\"lead taille-l\" style=\"\"><span class=\"t-fr\">https://www.youtube.com/watch?v=gKnrMxHdQ4w&amp;t=36s</span><span class=\"t-en\" hidden=\"\"></span></p>"
+   "contentHtml": "<div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"200\" data-off-y=\"180\" style=\"left:20%;top:18%;width:60%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2016-02-03-sarkozy-paquet-neutre-bouteille-de-vin.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div><div class=\"speaker-notes\" hidden=\"\">Nicolas Sarkozy, président des Républicains, le 3 février 2016, lors d'une journée consacrée à la ruralité : « Si nous acceptions le paquet neutre, dans six mois, on vous proposera la bouteille de vin neutre », « la fin de nos terroirs ». Extrait de BFMTV (https://www.youtube.com/watch?v=gKnrMxHdQ4w).</div>"
   },
   {
    "id": "masni-politique-complotisme#s19-2",
@@ -16857,6 +16873,22 @@ window.COURS_DIAPOS = {
    "kind": "simple",
    "attrsRaw": "class=\"slide short\" id=\"s25\" data-serie=\"serie_0c9f26b7-8519-454b-abd6-35eea94b0dec\"",
    "contentHtml": "\n  <p class=\"kicker\" data-pose=\"\" data-off-x=\"478.22\" data-off-y=\"379.46\" style=\"left:47.822%;top:37.946%\"><span class=\"t-fr\">Sophisme</span><span class=\"t-en\" hidden=\"\">Fallacy</span></p>\n  <h2 data-pose=\"\" data-off-x=\"376.54\" data-off-y=\"410.3\" style=\"left:37.654%;top:41.03%\"><span class=\"t-fr\">Le sophisme du juste milieu</span><span class=\"t-en\" hidden=\"\">The middle ground fallacy</span></h2>\n  <p class=\"lead\" data-pose=\"\" data-off-x=\"351.14\" data-off-y=\"478.58\" style=\"left:35.114%;top:47.858%\"><span class=\"t-fr\">Considérer que la solution intermédiaire est toujours la plus juste.</span><span class=\"t-en\" hidden=\"\">Assuming the middle-ground solution is always the fairest one.</span></p>\n  <div class=\"quote-block\" data-pose=\"\" data-off-x=\"333.77\" data-off-y=\"534.44\" style=\"left:33.377%;top:53.444%\"><span class=\"t-fr\">Maintien de l'esclavage, ou abolition totale de l'esclavage ? Le « compromis » entre les deux n'est pas plus juste que l'une des deux positions.</span><span class=\"t-en\" hidden=\"\">Keep slavery, or abolish it entirely? The \"compromise\" between the two is no fairer than either position.</span></div>\n"
+  },
+  {
+   "id": "masni-politique-complotisme#s-motte-castrale",
+   "titre": "Le sophisme de la motte castrale",
+   "formation": "masni-politique-complotisme",
+   "kind": "simple",
+   "attrsRaw": "class=\"slide\" id=\"s-motte-castrale\" data-serie=\"serie_44e91b12-2564-44a0-b245-0f4629554a93\"",
+   "contentHtml": "\n  <p class=\"kicker\" data-pose=\"\" data-off-x=\"478.22\" data-off-y=\"110.13\" style=\"left:47.822%;top:11.013%\"><span class=\"t-fr\">Sophisme</span><span class=\"t-en\" hidden=\"\">Fallacy</span></p>\n  <h2 data-pose=\"\" data-off-x=\"330\" data-off-y=\"140.97\" style=\"left:33%;top:14.097%\"><span class=\"t-fr\">Le sophisme de la motte castrale</span><span class=\"t-en\" hidden=\"\">The motte-and-bailey fallacy</span></h2>\n  <p class=\"lead\" data-pose=\"\" data-off-x=\"302.6\" data-off-y=\"209.25\" style=\"left:30.26%;top:20.925%\"><span class=\"t-fr\">Défendre une position audacieuse et contestable, puis, quand elle est attaquée, se replier sur une position bien plus modeste et facile à défendre, en faisant comme si c'était la même.</span><span class=\"t-en\" hidden=\"\">Defending a bold, contestable position, then, when it is challenged, retreating to a far more modest and easily defended one, as if it were the same.</span></p>\n  <div class=\"speaker-notes\" hidden=\"\">Le nom vient des châteaux médiévaux : la basse-cour, agréable mais difficile à défendre (la position audacieuse), et la motte, une butte fortifiée où l'on se réfugie quand on est attaqué (la position modeste). Le concept a été proposé par le philosophe Nicholas Shackel en 2005.</div>\n"
+  },
+  {
+   "id": "masni-politique-complotisme#s-motte-castrale-videos",
+   "titre": "À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décem",
+   "formation": "masni-politique-complotisme",
+   "kind": "simple",
+   "attrsRaw": "class=\"slide\" id=\"s-motte-castrale-videos\" data-serie=\"serie_44e91b12-2564-44a0-b245-0f4629554a93\"",
+   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"100.00\" data-off-y=\"250\" style=\"left:10.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-01-panot-besancon-grands-parents-noel.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"520.00\" data-off-y=\"250\" style=\"left:52.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-03-panot-convaincre-parents-grands-parents.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décembre 2026 (« si ça fonctionne sur un vote au Sénat, ça fonctionne aussi pour un vote pour le pays »). À droite, le repli sur la motte : sa vidéo publiée sur X le 3 décembre 2026 (« j'appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents… je ne dis pas de ne plus aller voir »).</div>\n"
   },
   {
    "id": "masni-politique-complotisme#s25b",
@@ -22037,6 +22069,14 @@ window.COURS_DIAPOS = {
    "nom": "Le sophisme du juste milieu",
    "diapos": [
     "formation-raisonnements-fallacieux#s25"
+   ]
+  },
+  {
+   "id": "serie_44e91b12-2564-44a0-b245-0f4629554a93",
+   "nom": "Le sophisme de la motte castrale",
+   "diapos": [
+    "formation-raisonnements-fallacieux#s-motte-castrale",
+    "formation-raisonnements-fallacieux#s-motte-castrale-videos"
    ]
   },
   {

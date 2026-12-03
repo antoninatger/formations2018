@@ -801,6 +801,9 @@ window.COURS_SERIES = {
   },
   "serie_49e0e858-536e-4608-9f88-f9fffa14c240": {
    "nom": "Rhétorique · exercices de discours"
+  },
+  "serie_44e91b12-2564-44a0-b245-0f4629554a93": {
+   "nom": "Le sophisme de la motte castrale"
   }
  }
 };
