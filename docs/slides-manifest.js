@@ -9208,7 +9208,23 @@ window.COURS_DIAPOS = {
    "formation": "formation-raisonnements-fallacieux",
    "kind": "simple",
    "attrsRaw": "class=\"slide\" id=\"s-motte-castrale-videos\" data-serie=\"serie_44e91b12-2564-44a0-b245-0f4629554a93\"",
-   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"100.00\" data-off-y=\"250\" style=\"left:10.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-01-panot-besancon-grands-parents-noel.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"520.00\" data-off-y=\"250\" style=\"left:52.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-03-panot-convaincre-parents-grands-parents.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décembre 2026 (« si ça fonctionne sur un vote au Sénat, ça fonctionne aussi pour un vote pour le pays »). À droite, le repli sur la motte : sa vidéo publiée sur X le 3 décembre 2026 (« j'appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents… je ne dis pas de ne plus aller voir »).</div>\n"
+   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"100.00\" data-off-y=\"250\" style=\"left:10.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-01-panot-besancon-grands-parents-noel.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"520.00\" data-off-y=\"250\" style=\"left:52.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-03-panot-convaincre-parents-grands-parents.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décembre 2026 (« si ça fonctionne sur un vote au Sénat, ça fonctionne aussi pour un vote pour le pays »). À droite, le repli sur la motte : son interview dans « Le 7.40 » de franceinfo, le 3 décembre 2026, qu'elle a reprise sur X (« j'appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents… je ne dis pas de ne plus aller voir »).</div>\n"
+  },
+  {
+   "id": "formation-raisonnements-fallacieux#s-hyperbole",
+   "titre": "Le sophisme de l'hyperbole",
+   "formation": "formation-raisonnements-fallacieux",
+   "kind": "simple",
+   "attrsRaw": "class=\"slide\" id=\"s-hyperbole\" data-serie=\"serie_ff9cb694-964b-40cd-a4f3-35c2d7a9853e\"",
+   "contentHtml": "\n  <p class=\"kicker\" data-pose=\"\" data-off-x=\"478.22\" data-off-y=\"110.13\" style=\"left:47.822%;top:11.013%\"><span class=\"t-fr\">Sophisme</span><span class=\"t-en\" hidden=\"\">Fallacy</span></p>\n  <h2 data-pose=\"\" data-off-x=\"380\" data-off-y=\"140.97\" style=\"left:38%;top:14.097%\"><span class=\"t-fr\">Le sophisme de l'hyperbole</span><span class=\"t-en\" hidden=\"\">The hyperbole fallacy</span></h2>\n  <p class=\"lead\" data-pose=\"\" data-off-x=\"302.6\" data-off-y=\"209.25\" style=\"left:30.26%;top:20.925%\"><span class=\"t-fr\">Exagérer démesurément une réalité pour frapper les esprits : la force de la formule remplace la démonstration.</span><span class=\"t-en\" hidden=\"\">Wildly exaggerating a reality to make an impression: the force of the phrase replaces the proof.</span></p>\n"
+  },
+  {
+   "id": "formation-raisonnements-fallacieux#s-hyperbole-video",
+   "titre": "Jean-Luc Mélenchon, novembre 2026 (vidéo diffusée à partir du 21 novembre ; une ",
+   "formation": "formation-raisonnements-fallacieux",
+   "kind": "simple",
+   "attrsRaw": "class=\"slide\" id=\"s-hyperbole-video\" data-serie=\"serie_ff9cb694-964b-40cd-a4f3-35c2d7a9853e\"",
+   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"200\" data-off-y=\"180\" style=\"left:20%;top:18%;width:60%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-11-21-melenchon-le-monde-organe-central-cia-court.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">Jean-Luc Mélenchon, novembre 2026 (vidéo diffusée à partir du 21 novembre ; une source la situe lors d'une conférence le 20 novembre, non confirmé) : « Le journal Le Monde est l'organe central de la CIA en France. » Il répondait aux articles sur sa proposition de faire voter les habitants des territoires ukrainiens en cas de changement de frontières.</div>\n"
   },
   {
    "id": "formation-raisonnements-fallacieux#rf-gruyere",
@@ -16888,7 +16904,23 @@ window.COURS_DIAPOS = {
    "formation": "masni-politique-complotisme",
    "kind": "simple",
    "attrsRaw": "class=\"slide\" id=\"s-motte-castrale-videos\" data-serie=\"serie_44e91b12-2564-44a0-b245-0f4629554a93\"",
-   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"100.00\" data-off-y=\"250\" style=\"left:10.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-01-panot-besancon-grands-parents-noel.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"520.00\" data-off-y=\"250\" style=\"left:52.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-03-panot-convaincre-parents-grands-parents.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décembre 2026 (« si ça fonctionne sur un vote au Sénat, ça fonctionne aussi pour un vote pour le pays »). À droite, le repli sur la motte : sa vidéo publiée sur X le 3 décembre 2026 (« j'appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents… je ne dis pas de ne plus aller voir »).</div>\n"
+   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"100.00\" data-off-y=\"250\" style=\"left:10.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-01-panot-besancon-grands-parents-noel.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"520.00\" data-off-y=\"250\" style=\"left:52.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-03-panot-convaincre-parents-grands-parents.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décembre 2026 (« si ça fonctionne sur un vote au Sénat, ça fonctionne aussi pour un vote pour le pays »). À droite, le repli sur la motte : son interview dans « Le 7.40 » de franceinfo, le 3 décembre 2026, qu'elle a reprise sur X (« j'appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents… je ne dis pas de ne plus aller voir »).</div>\n"
+  },
+  {
+   "id": "masni-politique-complotisme#s-hyperbole",
+   "titre": "Le sophisme de l'hyperbole",
+   "formation": "masni-politique-complotisme",
+   "kind": "simple",
+   "attrsRaw": "class=\"slide\" id=\"s-hyperbole\" data-serie=\"serie_ff9cb694-964b-40cd-a4f3-35c2d7a9853e\"",
+   "contentHtml": "\n  <p class=\"kicker\" data-pose=\"\" data-off-x=\"478.22\" data-off-y=\"110.13\" style=\"left:47.822%;top:11.013%\"><span class=\"t-fr\">Sophisme</span><span class=\"t-en\" hidden=\"\">Fallacy</span></p>\n  <h2 data-pose=\"\" data-off-x=\"380\" data-off-y=\"140.97\" style=\"left:38%;top:14.097%\"><span class=\"t-fr\">Le sophisme de l'hyperbole</span><span class=\"t-en\" hidden=\"\">The hyperbole fallacy</span></h2>\n  <p class=\"lead\" data-pose=\"\" data-off-x=\"302.6\" data-off-y=\"209.25\" style=\"left:30.26%;top:20.925%\"><span class=\"t-fr\">Exagérer démesurément une réalité pour frapper les esprits : la force de la formule remplace la démonstration.</span><span class=\"t-en\" hidden=\"\">Wildly exaggerating a reality to make an impression: the force of the phrase replaces the proof.</span></p>\n"
+  },
+  {
+   "id": "masni-politique-complotisme#s-hyperbole-video",
+   "titre": "Jean-Luc Mélenchon, novembre 2026 (vidéo diffusée à partir du 21 novembre ; une ",
+   "formation": "masni-politique-complotisme",
+   "kind": "simple",
+   "attrsRaw": "class=\"slide\" id=\"s-hyperbole-video\" data-serie=\"serie_ff9cb694-964b-40cd-a4f3-35c2d7a9853e\"",
+   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"200\" data-off-y=\"180\" style=\"left:20%;top:18%;width:60%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-11-21-melenchon-le-monde-organe-central-cia-court.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">Jean-Luc Mélenchon, novembre 2026 (vidéo diffusée à partir du 21 novembre ; une source la situe lors d'une conférence le 20 novembre, non confirmé) : « Le journal Le Monde est l'organe central de la CIA en France. » Il répondait aux articles sur sa proposition de faire voter les habitants des territoires ukrainiens en cas de changement de frontières.</div>\n"
   },
   {
    "id": "masni-politique-complotisme#s25b",
@@ -22077,6 +22109,14 @@ window.COURS_DIAPOS = {
    "diapos": [
     "formation-raisonnements-fallacieux#s-motte-castrale",
     "formation-raisonnements-fallacieux#s-motte-castrale-videos"
+   ]
+  },
+  {
+   "id": "serie_ff9cb694-964b-40cd-a4f3-35c2d7a9853e",
+   "nom": "Le sophisme de l’hyperbole",
+   "diapos": [
+    "formation-raisonnements-fallacieux#s-hyperbole",
+    "formation-raisonnements-fallacieux#s-hyperbole-video"
    ]
   },
   {

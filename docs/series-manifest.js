@@ -804,6 +804,9 @@ window.COURS_SERIES = {
   },
   "serie_44e91b12-2564-44a0-b245-0f4629554a93": {
    "nom": "Le sophisme de la motte castrale"
+  },
+  "serie_ff9cb694-964b-40cd-a4f3-35c2d7a9853e": {
+   "nom": "Le sophisme de l’hyperbole"
   }
  }
 };
