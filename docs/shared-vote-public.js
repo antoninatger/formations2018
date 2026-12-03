@@ -62,6 +62,18 @@
    où et comment montrer les réponses (afficher), dans un élément de préfixe ed- (jamais écrit
    dans le fichier). VotePublic.masquer(texte) retire une réponse de l'écran.
 
+   3 décembre, la QUESTION POSÉE SUR LA DIAPO (data-vote). Antonin voulait davantage de votes
+   et de questions ouvertes dans toutes ses formations, sans rien écrire sur ses diapos. Une
+   diapo peut donc porter, sur sa balise <section>, un attribut invisible :
+     data-vote='{"type":"choix","q":"Vous auriez partagé cette image ?","options":["Oui","Non"]}'
+   type : choix · selection (plusieurs cases) · mots (nuage) · textes (réponses libres,
+   anonymes) · echelle (curseur 0 à 10, bornes facultatives : "bornes":["Crainte","Espoir"])
+   · nombre (une estimation ; moyenne, médiane, mini et maxi à l'écran).
+   q est facultatif : sans lui, la question est le titre de la diapo. Rien ne s'affiche sur la
+   diapo : les réponses arrivent dans le petit cadre déplaçable, comme le vote éclair, et
+   seulement en mode Téléphones ou PC. La touche V le referme (et le rouvre) sur la diapo.
+   Une question de formation (VOTE_QUESTIONS) passe avant ; un sondage posé sur la diapo aussi.
+
    Chargé par shared-widgets.js, seulement là où un sondage est réglé « par téléphone ».
    Ne fait rien dans la fenêtre du présentateur (?presenter=1). */
 (function () {
@@ -229,6 +241,27 @@
     }
     return null;
   }
+  // ── La question posée sur la diapo (data-vote, 3 décembre) ──────────────────
+  const TYPES_VOTE = ['choix', 'selection', 'mots', 'textes', 'echelle', 'nombre'];
+  function voteDe(slide) {
+    if (!MODES || mode === 'projecteur' || !slide.hasAttribute('data-vote')) return null;
+    if (eclairs.get(slide.id) === false) return null;   // refermé par la touche V
+    let r;
+    try { r = JSON.parse(slide.getAttribute('data-vote')); } catch (e) { console.error('data-vote illisible', slide.id, e); return null; }
+    if (!r || !TYPES_VOTE.includes(r.type)) return null;
+    const options = Array.isArray(r.options) ? r.options.map(String) : [];
+    if ((r.type === 'choix' || r.type === 'selection') && !options.length) return null;
+    let titre = r.q ? String(r.q) : '';
+    if (!titre) {
+      const h = Array.from(slide.querySelectorAll('h1, h2, h3, .title, .kicker')).find(x => !x.closest('[class*="ed-"]') && !x.closest('.wpoll'));
+      titre = texteDe(h);
+    }
+    const id = location.pathname.replace(/\/index\.html$/, '/') + '#' + (slide.id || '') + '~vote';
+    const q = { id, type: r.type, titre, options: r.type === 'echelle' ? Array.from({ length: 11 }, (_, i) => String(i)) : options };
+    if (r.type === 'echelle' && Array.isArray(r.bornes) && r.bornes.length === 2) q.bornes = r.bornes.map(String);
+    return { q, afficher: m => majCadre(q, m), cadre: true };
+  }
+
   function questionDe(slide) {
     if (!slide || slide.classList.contains('editing')) return { q: null, wrap: null };
     if (MODES && mode === 'projecteur') return { q: null, wrap: null };
@@ -237,6 +270,8 @@
       const p = questionPerso(slide);
       // Sans afficher(), les résultats d'un vote à choix vont dans le cadre du vote éclair.
       if (p) return { q: p.q, wrap: null, perso: p.afficher ? p : null };
+      const v = voteDe(slide);
+      if (v) return { q: v.q, wrap: null, perso: v };
       return { q: eclairDe(slide), wrap: null };
     }
     const libre = wrap.dataset.telephone === 'mots' || wrap.dataset.telephone === 'textes';
@@ -261,7 +296,7 @@
         // Une question neuve part de zéro à l'écran, en attendant les comptes du relais.
         const r = resultats.get(q.id);
         if (r) appliquer(r);
-        else if (persoEnCours) persoEnCours.afficher({ mots: [], votants: 0 });
+        else if (persoEnCours) persoEnCours.afficher({ mots: [], comptes: q.options.map(() => 0), votants: 0 });
         else if (!wrap) majEclair({ comptes: q.options.map(() => 0), votants: 0 });
         else if (q.type !== 'choix') window.SharedWidgets.nuageRendre(wrap, [], masquer);
         else window.SharedWidgets.pollResultats(wrap, q.options.map(() => 0), 0);
@@ -362,6 +397,27 @@ html.vp-sans-telephone .slide:not(.editing) .wpoll[data-widget="poll"][data-tele
 .vp-eclair .vp-ligne[hidden]{display:none}
 .vp-eclair .vp-ligne span:last-child{text-align:right}
 .vp-eclair .vp-total{font-size:.75rem;color:#666;margin-top:4px}
+.vp-cadre{width:400px;max-height:62vh;overflow:auto}
+.vp-cadre-mots,.vp-cadre-textes{width:min(560px,44vw)}
+.vp-cadre .vp-cl{display:grid;grid-template-columns:minmax(60px,42%) 1fr auto;align-items:center;gap:8px;margin:5px 0;font-weight:700;font-size:.9rem}
+.vp-cadre .vp-cl-nom{line-height:1.15}
+.vp-cadre .vp-cl-n{text-align:right;white-space:nowrap}
+.vp-cadre .vp-cl-n small{color:#666;font-weight:600}
+.vp-cadre .vp-moyenne{font-size:2.4rem;font-weight:800;text-align:center;line-height:1.1}
+.vp-cadre .vp-moyenne small{font-size:1rem;color:#666}
+.vp-cadre .vp-histo{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;height:70px;align-items:end;margin-top:6px}
+.vp-cadre .vp-histo div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.vp-cadre .vp-histo i{display:block;width:100%;background:#2563eb;border-radius:3px 3px 0 0;min-height:2px;transition:height .5s ease}
+.vp-cadre .vp-histo span{font-size:.65rem;color:#666}
+.vp-cadre .vp-bornes{display:flex;justify-content:space-between;font-size:.75rem;font-weight:700;color:#444;margin-top:2px}
+.vp-cadre .vp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.vp-cadre .vp-stats small{display:block;font-size:.7rem;color:#666}
+.vp-cadre .vp-stats b{font-size:1.35rem}
+.vp-cadre .vp-nuage{text-align:center;line-height:1.25}
+.vp-cadre .vp-nuage span{font-weight:800;margin:0 6px;cursor:pointer;display:inline-block}
+.vp-cadre .vp-textes div{background:#f1f3f7;border-radius:10px;padding:6px 10px;margin:5px 0;font-size:.95rem;cursor:pointer}
+.vp-cadre [data-mot]:hover{opacity:.5;text-decoration:line-through}
+.vp-cadre .vp-vide{color:#888;font-size:.85rem;text-align:center;padding:10px 0}
 .vp-emoji{position:fixed;bottom:40px;z-index:2147482000;font-size:46px;line-height:1;pointer-events:none;
   animation:vp-monte 3.2s ease-out forwards;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 @keyframes vp-monte{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:1;transform:translate(0,-30px) scale(1.1)}
@@ -389,7 +445,7 @@ html.vp-sans-telephone .slide:not(.editing) .wpoll[data-widget="poll"][data-tele
     document.head.appendChild(st);
   }
 
-  let vignette = null, grand = null, qrDe = '', bouton = null, boutonsModes = null, eclair = null, messages = null;
+  let vignette = null, grand = null, qrDe = '', bouton = null, boutonsModes = null, eclair = null, messages = null, cadre = null;
   const CLE_VIGNETTE = 'vote-public-vignette';
   let vignetteVoulue = false;
   try { vignetteVoulue = localStorage.getItem(CLE_VIGNETTE) === '1'; } catch (e) { /* stockage indisponible */ }
@@ -484,6 +540,16 @@ html.vp-sans-telephone .slide:not(.editing) .wpoll[data-widget="poll"][data-tele
         + '<div class="vp-ligne"><span></span><div class="vp-barre"><i></i></div><span>0</span></div><div class="vp-total"></div>';
       document.body.appendChild(eclair);
       deplacable(eclair);
+      cadre = document.createElement('div');
+      cadre.className = 'vp-eclair vp-cadre';
+      cadre.hidden = true;
+      document.body.appendChild(cadre);
+      deplacable(cadre);
+      // Un clic sur un mot ou une réponse la retire de l'écran (comme dans le nuage).
+      cadre.addEventListener('click', e => {
+        const m = e.target.closest('[data-mot]');
+        if (m) { masquer(m.getAttribute('data-mot')); m.remove(); }
+      });
       messages = document.createElement('div');
       messages.className = 'vp-messages';
       messages.addEventListener('click', e => { const m = e.target.closest('.vp-message'); if (m) m.remove(); });
@@ -510,7 +576,8 @@ html.vp-sans-telephone .slide:not(.editing) .wpoll[data-widget="poll"][data-tele
         const slide = diapoActive();
         if (!slide || widgetsTelephone(slide).length) return;
         e.preventDefault(); e.stopPropagation();
-        eclairs.set(slide.id, !eclairDe(slide));
+        if (slide.hasAttribute('data-vote')) eclairs.set(slide.id, eclairs.get(slide.id) === false);
+        else eclairs.set(slide.id, !eclairDe(slide));
         bientot();
       }
     }, true);
@@ -566,6 +633,7 @@ html.vp-sans-telephone .slide:not(.editing) .wpoll[data-widget="poll"][data-tele
     if (bouton) { bouton.hidden = !aDesVotes; bouton.classList.toggle('vp-actif', vignetteVoulue); }
     if (boutonsModes) boutonsModes.querySelectorAll('button').forEach(b => b.classList.toggle('vp-actif', b.dataset.mode === mode));
     if (eclair) eclair.hidden = !(derniere && !wrapEnCours && !persoEnCours && mode !== 'projecteur' && !document.querySelector('.slide.editing'));
+    if (cadre) cadre.hidden = !(derniere && persoEnCours && persoEnCours.cadre && mode !== 'projecteur' && !document.querySelector('.slide.editing'));
     grand.querySelector('.vp-lien').hidden = !(MODES && mode === 'pc');
     const pc = MODES && mode === 'pc';
     grand.classList.toggle('vp-pc', pc);
@@ -675,6 +743,67 @@ html.vp-sans-telephone .slide:not(.editing) .wpoll[data-widget="poll"][data-tele
     eclair.querySelector('.vp-total').textContent = n + ' vote' + (n > 1 ? 's' : '') + ' · touche V pour fermer';
     majVignette();
   }
+
+  // Le cadre des questions posées sur la diapo (data-vote) : barres, curseur, nombre, nuage
+  // ou réponses libres. Tout est refait à chaque résultat ; rien n'est écrit dans la diapo.
+  function echap(t) {
+    return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  }
+  function chiffre(x) {
+    return (Math.round(x * 10) / 10).toLocaleString('fr-FR');
+  }
+  function majCadre(q, m) {
+    if (!cadre) return;
+    const n = m.votants || 0;
+    const pied = '<div class="vp-total">' + n + (q.type === 'mots' || q.type === 'textes' ? ' participant' : ' réponse') + (n > 1 ? 's' : '')
+      + ' · touche V pour fermer</div>';
+    let corps = '';
+    if (q.type === 'choix' || q.type === 'selection') {
+      const comptes = m.comptes || [];
+      const max = Math.max(1, q.type === 'selection' ? Math.max.apply(null, comptes.concat(1)) : n);
+      const total = Math.max(1, n);
+      corps = q.options.map((o, i) => {
+        const c = comptes[i] || 0;
+        return '<div class="vp-cl"><span class="vp-cl-nom">' + echap(o) + '</span><div class="vp-barre"><i style="width:'
+          + Math.round(100 * c / max) + '%;background:' + COULEURS[i % COULEURS.length] + '"></i></div><span class="vp-cl-n">'
+          + c + (n ? ' <small>' + Math.round(100 * c / total) + '%</small>' : '') + '</span></div>';
+      }).join('');
+    } else if (q.type === 'echelle') {
+      const comptes = m.comptes || [];
+      let somme = 0, nb = 0;
+      comptes.forEach((c, i) => { somme += i * (c || 0); nb += c || 0; });
+      const max = Math.max(1, Math.max.apply(null, comptes.concat(1)));
+      corps = '<div class="vp-moyenne">' + (nb ? chiffre(somme / nb) + '<small> / 10</small>' : '–') + '</div>'
+        + '<div class="vp-histo">' + q.options.map((o, i) => '<div><i style="height:' + Math.round(100 * (comptes[i] || 0) / max)
+        + '%"></i><span>' + i + '</span></div>').join('') + '</div>'
+        + (q.bornes ? '<div class="vp-bornes"><span>' + echap(q.bornes[0]) + '</span><span>' + echap(q.bornes[1]) + '</span></div>' : '');
+    } else if (q.type === 'nombre') {
+      const vals = [];
+      (m.mots || []).forEach(x => { const v = Number(x.mot); if (isFinite(v)) for (let k = 0; k < (x.n || 1); k++) vals.push(v); });
+      vals.sort((a, b) => a - b);
+      if (!vals.length) corps = '<div class="vp-moyenne">–</div>';
+      else {
+        const moy = vals.reduce((a, b) => a + b, 0) / vals.length;
+        const mil = vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2;
+        corps = '<div class="vp-stats"><div><small>Moyenne</small><b>' + chiffre(moy) + '</b></div><div><small>Médiane</small><b>' + chiffre(mil)
+          + '</b></div><div><small>Mini</small><b>' + chiffre(vals[0]) + '</b></div><div><small>Maxi</small><b>' + chiffre(vals[vals.length - 1]) + '</b></div></div>';
+      }
+    } else if (q.type === 'mots') {
+      const mots = m.mots || [];
+      const max = Math.max(1, ...mots.map(x => x.n || 1));
+      corps = mots.length ? '<div class="vp-nuage">' + mots.map((x, i) => '<span data-mot="' + echap(x.mot) + '" title="Cliquer pour retirer" style="font-size:'
+        + (0.95 + 1.6 * (x.n || 1) / max).toFixed(2) + 'rem;color:' + COULEURS[i % COULEURS.length] + '">' + echap(x.mot) + '</span>').join(' ') + '</div>'
+        : '<div class="vp-vide">Les mots arrivent ici…</div>';
+    } else if (q.type === 'textes') {
+      const rep = (m.mots || []).slice().reverse();
+      corps = rep.length ? '<div class="vp-textes">' + rep.map(x => '<div data-mot="' + echap(x.mot) + '" title="Cliquer pour retirer">' + echap(x.mot) + '</div>').join('') + '</div>'
+        : '<div class="vp-vide">Les réponses arrivent ici…</div>';
+    }
+    cadre.className = 'vp-eclair vp-cadre vp-cadre-' + q.type;
+    cadre.innerHTML = corps + pied;
+    majVignette();
+  }
+  const COULEURS = ['#2563eb', '#dc2626', '#d97706', '#16a34a', '#7c3aed', '#db2777', '#0891b2', '#65a30d'];
 
   function lancerEmoji(em) {
     const e = document.createElement('div');
