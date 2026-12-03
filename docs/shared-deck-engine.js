@@ -1889,6 +1889,79 @@ function createDeckEngine(config) {
       copie.querySelectorAll('.flip-card').forEach(c => c.classList.add('flipped'));
     });
 
+    // Sommaire cliquable (Antonin, 3 décembre). Une formation qui définit, dans son app.js,
+    //   window.SOMMAIRE_PDF = { parties: '<sélecteur>', sousParties: '<sélecteur>' }
+    // reçoit dans son PDF une page « Sommaire » juste après la couverture : une ligne par
+    // partie (en gras) et par sous-partie, avec son numéro de page, chaque ligne étant un lien
+    // vers sa page. Et sur chaque page qui suit, un petit lien « Sommaire » en bas à droite
+    // ramène au sommaire. Le titre d'une ligne est celui de la diapo (son h1/h2, sans la
+    // traduction anglaise), précédé pour une partie de son étiquette (« Cours 1 »). Comme le
+    // reste, tout cela n'existe que le temps de l'impression : rien n'entre dans le fichier.
+    const ajoutsSommaire = [];
+    const cfgSommaire = window.SOMMAIRE_PDF;
+    if (cfgSommaire) {
+      const texteSans = el => {
+        if (!el) return '';
+        const c = el.cloneNode(true);
+        c.querySelectorAll('.t-en, [hidden], style, script').forEach(x => x.remove());
+        return c.textContent.replace(/\s+/g, ' ').trim();
+      };
+      const selParties = cfgSommaire.parties || '.divider-slide';
+      const selSous = cfgSommaire.sousParties || '';
+      const entrees = [];
+      pages.forEach(pg => {
+        if (pg.hasAttribute('data-ed-copie-b') || !pg.id) return;
+        const partie = pg.matches(selParties);
+        if (!partie && !(selSous && pg.matches(selSous))) return;
+        const titre = texteSans(pg.querySelector('h1, h2, h3'));
+        if (!titre) return;
+        const etiquette = partie ? texteSans(pg.querySelector('.em')) : '';
+        entrees.push({ pg, partie, titre: etiquette && !/^\W*$/.test(etiquette) ? etiquette + ' : ' + titre : titre });
+      });
+      if (entrees.length) {
+        const page = document.createElement('section');
+        page.className = 'slide ed-pdf-sommaire';
+        page.id = 'ed-pdf-sommaire';
+        page.setAttribute('data-ed-imprimer', '');
+        page.setAttribute('data-ed-fond-page', '');
+        const titreS = document.createElement('h2');
+        titreS.className = 'ed-pdf-sommaire-titre';
+        titreS.textContent = cfgSommaire.titre || 'Sommaire';
+        const liste = document.createElement('ol');
+        liste.className = 'ed-pdf-sommaire-liste';
+        page.append(titreS, liste);
+        // Après la couverture (la première page), ou en tête s'il n'y a qu'une page.
+        const apres = pages[0];
+        apres.after(page);
+        pages.splice(1, 0, page);
+        ajoutsSommaire.push(page);
+        entrees.forEach(e => {
+          const li = document.createElement('li');
+          li.className = e.partie ? 'ed-pdf-partie' : 'ed-pdf-sous-partie';
+          const lien = document.createElement('a');
+          lien.href = '#' + e.pg.id;
+          const t = document.createElement('span');
+          t.className = 'ed-pdf-t';
+          t.textContent = e.titre;
+          const n = document.createElement('span');
+          n.className = 'ed-pdf-n';
+          n.textContent = String(pages.indexOf(e.pg) + 1);
+          lien.append(t, n);
+          li.appendChild(lien);
+          liste.appendChild(li);
+        });
+        // Le lien de retour, sur chaque page après le sommaire.
+        pages.slice(2).forEach(pg => {
+          const retour = document.createElement('a');
+          retour.className = 'ed-pdf-retour';
+          retour.href = '#ed-pdf-sommaire';
+          retour.textContent = '☰ Sommaire';
+          pg.appendChild(retour);
+          ajoutsSommaire.push(retour);
+        });
+      }
+    }
+
     // Phrase invisible (29 novembre) : une formation peut définir, dans son app.js,
     // window.PHRASE_INVISIBLE_PDF (un texte, ou une liste de textes). Elle est alors posée
     // sur CHAQUE page du PDF, en vrai texte (sélectionnable, lu par un outil qui extrait le
@@ -1940,7 +2013,11 @@ function createDeckEngine(config) {
       + 'html.ed-impression #deck>:not([data-ed-imprimer]){display:none!important}\n'
       + 'html.ed-impression #deck>.slide[data-ed-imprimer]{position:relative!important;inset:auto!important;'
       + 'width:' + W + 'px!important;height:' + H + 'px!important;opacity:1!important;transform:none!important;'
-      + 'overflow:hidden!important;break-after:page;break-inside:avoid;box-sizing:border-box}\n'
+      + 'overflow:hidden!important;break-after:page;break-inside:avoid;box-sizing:border-box;'
+      // Ni scale ni translate (3 décembre) : l'agrandissement d'écran de la formation
+      // universitaire pose un scale sur la diapo affichée ; sur papier elle débordait de la
+      // page, et Chrome réduisait alors TOUT le PDF pour la faire tenir (diapos à 80 %).
+      + 'scale:none!important;translate:none!important}\n'
       + 'html.ed-impression #deck>.slide[data-ed-imprimer]:last-of-type{break-after:auto}\n'
       + 'html.ed-impression #deck>.slide[data-ed-fond-page]{background-color:' + fondBody.backgroundColor + ';'
       + 'background-image:' + fondBody.backgroundImage + ';background-size:' + fondBody.backgroundSize + ';'
@@ -1968,7 +2045,25 @@ function createDeckEngine(config) {
       + 'margin:0!important;padding:0!important;border:0!important;background:none!important;'
       + 'font:1px/1.1 Arial,sans-serif!important;color:#fff!important;opacity:.02!important;'
       + 'pointer-events:none!important;z-index:0!important;white-space:normal!important;text-shadow:none!important}\n'
-      + 'html:not(.ed-impression) .ed-phrase-invisible{display:none!important}';
+      + 'html:not(.ed-impression) .ed-phrase-invisible{display:none!important}\n'
+      // Sommaire du PDF et lien de retour (3 décembre).
+      + 'html:not(.ed-impression) .ed-pdf-sommaire,html:not(.ed-impression) .ed-pdf-retour{display:none!important}\n'
+      + '.ed-pdf-sommaire{display:block!important;padding:0!important}\n'
+      + '.ed-pdf-sommaire-titre{position:absolute!important;left:90px!important;top:56px!important;margin:0!important;'
+      + 'font:800 54px/1.1 "Baloo 2","Nunito",sans-serif!important;color:var(--acc)!important;text-align:left!important}\n'
+      + '.ed-pdf-sommaire-liste{position:absolute!important;left:90px!important;right:90px!important;top:150px!important;bottom:50px!important;'
+      + 'margin:0!important;padding:0!important;list-style:none!important;column-count:2;column-gap:80px;column-fill:balance;text-align:left!important}\n'
+      + '.ed-pdf-sommaire-liste li{break-inside:avoid;margin:0 0 9px!important;padding:0!important;list-style:none!important}\n'
+      + '.ed-pdf-sommaire-liste a{display:flex!important;gap:14px;align-items:baseline;color:var(--tx)!important;text-decoration:none!important}\n'
+      + '.ed-pdf-sommaire-liste .ed-pdf-t{flex:1 1 auto}\n'
+      + '.ed-pdf-sommaire-liste .ed-pdf-n{flex:0 0 auto;color:var(--mu)!important;font-variant-numeric:tabular-nums}\n'
+      + '.ed-pdf-partie{font:800 25px/1.25 "Nunito",sans-serif!important;margin-top:16px!important}\n'
+      + '.ed-pdf-partie:first-child{margin-top:0!important}\n'
+      + '.ed-pdf-partie .ed-pdf-t{color:var(--acc)!important}\n'
+      + '.ed-pdf-sous-partie{font:600 19px/1.25 "Nunito",sans-serif!important;padding-left:26px!important}\n'
+      + '.ed-pdf-retour{position:absolute!important;right:18px!important;bottom:14px!important;z-index:50!important;'
+      + 'padding:6px 14px!important;border-radius:999px!important;background:var(--panel)!important;border:1px solid var(--bord)!important;'
+      + 'color:var(--tx)!important;font:700 16px/1.2 "Nunito",sans-serif!important;text-decoration:none!important;opacity:.85}';
     document.head.appendChild(feuille);
 
     let rendu = false;
@@ -1980,6 +2075,7 @@ function createDeckEngine(config) {
       reveles.forEach(([el, classe]) => el.classList.remove(classe));
       blocsInvisibles.forEach(b => b.remove());
       copiesB.forEach(c => c.remove());
+      ajoutsSommaire.forEach(el => el.remove());
       flipsRetournes.forEach(c => c.classList.add('flipped'));
       facesMarquees.forEach(f => f.removeAttribute('data-ed-face-cachee'));
       aImprimer.forEach(s => {
