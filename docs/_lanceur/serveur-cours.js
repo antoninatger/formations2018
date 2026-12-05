@@ -37,7 +37,9 @@ const API_DOSSIER = '/__dossier';
 // A changer a chaque modification de ce serveur : le lanceur compare, et remplace un serveur
 // d'une version anterieure reste ouvert (18 octobre : l'ancien, toujours en route, ne savait
 // pas ecrire, et les cours redemandaient le dossier).
-const VERSION = '2026-10-18-lanceur-node';
+const VERSION = '2026-12-05-cours-et-jeux-seulement';
+// Les seuls dossiers de « Web apps » que ce serveur montre.
+const DOSSIERS_SERVIS = new Set(['Cours', 'Jeux']);
 // L'icone d'abord : la fenetre des cours la montre dans la barre des taches, a la place du
 // globe d'Edge. Une page qui declare la sienne plus loin dans son <head> garde la sienne.
 const SCRIPT_DOSSIER = '<link rel="icon" href="/Cours/_lanceur/cours.ico">'
@@ -84,6 +86,13 @@ function servir(req, res) {
   // Jamais en dehors de « Web apps » : « ../ » et les chemins absolus sont refuses.
   const fichier = path.resolve(RACINE, '.' + path.posix.normalize('/' + chemin));
   if (fichier !== RACINE && !fichier.startsWith(RACINE + path.sep)) return repondre(res, 403, 'Interdit.');
+  // 5 decembre : seuls Cours et Jeux sont servis, jamais un fichier ou dossier cache (« .xxx »).
+  // « Web apps » contient aussi _moteur (Sequenceur, Hub) et ses jetons : une page web
+  // quelconque pouvait les charger comme script tant que le serveur tournait.
+  const morceaux = path.relative(RACINE, fichier).split(path.sep).filter(Boolean);
+  if (!DOSSIERS_SERVIS.has(morceaux[0]) || morceaux.some(m => m.startsWith('.'))) {
+    return repondre(res, 403, 'Interdit.');
+  }
 
   fs.stat(fichier, (err, st) => {
     if (err) return repondre(res, 404, 'Introuvable : ' + chemin);
