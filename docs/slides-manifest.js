@@ -5867,14 +5867,6 @@ window.COURS_DIAPOS = {
    "contentHtml": "\n    <p class=\"kicker\" data-pose=\"\" data-off-x=\"460\" data-off-y=\"110.13\" style=\"left:46%;top:11.013%\"><span class=\"t-fr\">Démonstration</span><span class=\"t-en\" hidden=\"\">Demonstration</span></p>\n    <h2 data-pose=\"\" data-off-x=\"340\" data-off-y=\"140.97\" style=\"left:34%;top:14.097%\"><span class=\"t-fr\">La Terre : ronde ou plate ?</span><span class=\"t-en\" hidden=\"\">The Earth: round or flat?</span></h2>\n    <div class=\"illu-frame\" id=\"illu-frame-terre\" data-pose=\"\" data-off-x=\"307.79\" data-off-y=\"215.84\" style=\"left:30.779%;top:21.584%\"><iframe src=\"https://antoninatger.github.io/jeux/terre_ronde_plate.html\" title=\"La Terre : ronde ou plate ?\" loading=\"lazy\"></iframe></div>\n    <button type=\"button\" class=\"reveal-btn illu-fs-btn\" data-target=\"#illu-frame-terre\" data-pose=\"\" data-off-x=\"467.39\" data-off-y=\"962.53\" style=\"left:46.739%;top:96.253%\"><span class=\"t-fr\">Plein écran</span><span class=\"t-en\" hidden=\"\">Fullscreen</span></button>\n  "
   },
   {
-   "id": "fake-news-6e-5e#s-jeu-textos",
-   "titre": "À vous de jouer !",
-   "formation": "fake-news-6e-5e",
-   "kind": "simple",
-   "attrsRaw": "class=\"slide short\" id=\"s-jeu-textos\"",
-   "contentHtml": "\n    <h2 data-pose=\"\" data-off-x=\"420.49\" data-off-y=\"440.98\" style=\"left:42.049%;top:44.098%\"><span class=\"t-fr\">À vous de jouer !</span><span class=\"t-en\" hidden=\"\"></span></h2><a class=\"gamelink\" href=\"https://antoninatger.github.io/jeux/chat-fake-news-6e5e/index.html\" data-jeu=\"chat-fake-news-6e5e\" data-pose=\"\" data-off-x=\"425.79\" data-off-y=\"522.46\" style=\"left:42.579%;top:52.246%\"><span class=\"gamelink-titre\"><span class=\"t-fr\">Jeu Fake News : le chat interactif</span><span class=\"t-en\" hidden=\"\"></span></span></a>\n  "
-  },
-  {
    "id": "fake-news-6e-5e#s-nos-sens",
    "titre": "Nos sens peuvent nous tromper !",
    "formation": "fake-news-6e-5e",
@@ -6721,14 +6713,6 @@ window.COURS_DIAPOS = {
    "kind": "simple",
    "attrsRaw": "class=\"slide\" id=\"s-se-rappeler\"",
    "contentHtml": "\n    <h2 data-pose=\"\" data-off-x=\"444.59\" data-off-y=\"110.13\" style=\"left:44.459%;top:11.013%\"><span class=\"t-fr\">Se rappeler</span><span class=\"t-en\" hidden=\"\"></span></h2><p class=\"lead taille-l step\" data-pose=\"\" data-off-x=\"363.01\" data-off-y=\"182.8\" style=\"left:36.301%;top:18.28%\"><span class=\"t-fr\">Parfois nos sens peuvent nous jouer des tours.</span><span class=\"t-en\" hidden=\"\"></span></p><p class=\"lead taille-l step\" data-pose=\"\" data-off-x=\"428.73\" data-off-y=\"242.27\" style=\"left:42.873%;top:24.227%\"><span class=\"t-fr\">Parfois on se fait piéger.</span><span class=\"t-en\" hidden=\"\"></span></p><p class=\"lead taille-l step\" data-pose=\"\" data-off-x=\"421.37\" data-off-y=\"301.74\" style=\"left:42.137%;top:30.174%\"><span class=\"t-fr\">Parfois on ne sait pas tout.</span><span class=\"t-en\" hidden=\"\"></span></p><p class=\"lead taille-l step\" data-pose=\"\" data-off-x=\"428.77\" data-off-y=\"361.21\" style=\"left:42.877%;top:36.121%\"><span class=\"t-fr\">Mais ce n’est pas grave !</span><span class=\"t-en\" hidden=\"\"></span></p><p class=\"lead taille-l step\" data-pose=\"\" data-off-x=\"419.81\" data-off-y=\"420.68\" style=\"left:41.981%;top:42.068%\"><span class=\"t-fr\">Il faut vérifier l’information.</span><span class=\"t-en\" hidden=\"\"></span></p><p class=\"lead taille-l step\" data-pose=\"\" data-off-x=\"429.5\" data-off-y=\"480.15\" style=\"left:42.95%;top:48.015%\"><span class=\"t-fr\">Accepter de se tromper.</span><span class=\"t-en\" hidden=\"\"></span></p><p class=\"lead taille-l step\" data-pose=\"\" data-off-x=\"394.05\" data-off-y=\"539.63\" style=\"left:39.405%;top:53.963%\"><span class=\"t-fr\">Faire confiance aux gens qui savent.</span><span class=\"t-en\" hidden=\"\"></span></p><p class=\"lead taille-l step\" data-pose=\"\" data-off-x=\"457.45\" data-off-y=\"599.1\" style=\"left:45.745%;top:59.91%\"><span class=\"t-fr\">Être modeste !</span><span class=\"t-en\" hidden=\"\"></span></p><div class=\"speaker-notes\" hidden=\"\">Résumé de cette page : prenons conscience de nos biais pour limiter leurs influences.</div>\n  "
-  },
-  {
-   "id": "fake-news-6e-5e#s-jeu-textos-fin",
-   "titre": "On s’entraîne ?",
-   "formation": "fake-news-6e-5e",
-   "kind": "simple",
-   "attrsRaw": "class=\"slide short\" id=\"s-jeu-textos-fin\"",
-   "contentHtml": "\n    <h2 data-pose=\"\" data-off-x=\"428.55\" data-off-y=\"343.77\" style=\"left:42.855%;top:34.377%\"><span class=\"t-fr\">On s’entraîne ?</span><span class=\"t-en\" hidden=\"\"></span></h2><a class=\"gamelink gamelink-carte\" href=\"https://antoninatger.github.io/jeux/chat-fake-news-6e5e/index.html\" data-jeu=\"chat-fake-news-6e5e\" data-pose=\"\" data-off-x=\"427.27\" data-off-y=\"425.25\" style=\"left:42.727%;top:42.525%\"><img class=\"gamelink-vignette\" src=\"../medias/images/jeu-textos-apercu.png\" alt=\"\"><span class=\"gamelink-titre\"><span class=\"t-fr\">Jeu Fake News : le chat interactif</span><span class=\"t-en\" hidden=\"\"></span></span><span class=\"gamelink-phrase\"><span class=\"t-fr\">Une conversation, des informations à vérifier.</span><span class=\"t-en\" hidden=\"\"></span></span></a>\n  "
   },
   {
    "id": "fake-news-6e-5e#s-bilan-qr",
@@ -9204,11 +9188,11 @@ window.COURS_DIAPOS = {
   },
   {
    "id": "formation-raisonnements-fallacieux#s-motte-castrale-videos",
-   "titre": "À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décem",
+   "titre": "Montage sous-titré : d'abord la basse-cour, Mathilde Panot au meeting de Besanço",
    "formation": "formation-raisonnements-fallacieux",
    "kind": "simple",
    "attrsRaw": "class=\"slide\" id=\"s-motte-castrale-videos\" data-serie=\"serie_44e91b12-2564-44a0-b245-0f4629554a93\"",
-   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"100.00\" data-off-y=\"250\" style=\"left:10.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-01-panot-besancon-grands-parents-noel.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"520.00\" data-off-y=\"250\" style=\"left:52.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-03-panot-convaincre-parents-grands-parents.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décembre 2026 (« si ça fonctionne sur un vote au Sénat, ça fonctionne aussi pour un vote pour le pays »). À droite, le repli sur la motte : son interview dans « Le 7.40 » de franceinfo, le 3 décembre 2026, qu'elle a reprise sur X (« j'appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents… je ne dis pas de ne plus aller voir »).</div>\n"
+   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"200\" data-off-y=\"180\" style=\"left:20%;top:18%;width:60%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-03-panot-motte-castrale-montage.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">Montage sous-titré : d'abord la basse-cour, Mathilde Panot au meeting de Besançon, mardi 1er décembre 2026 (« si ça fonctionne sur un vote au Sénat, ça fonctionne aussi pour un vote pour le pays ») ; puis « Le lendemain » ; puis la séquence franceinfo (Antoine Léaument) et le repli sur la motte : son interview dans « Le 7.40 » de franceinfo, le 3 décembre 2026 (« j'appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents… »).</div>\n"
   },
   {
    "id": "formation-raisonnements-fallacieux#s-hyperbole",
@@ -9968,7 +9952,7 @@ window.COURS_DIAPOS = {
    "formation": "formation-rhetorique-niveau3",
    "kind": "simple",
    "attrsRaw": "class=\"slide reponse-compacte\" id=\"s-ia-facebook\" data-serie=\"serie_ef4e6cef-f509-4bfd-b2e5-e2f5e622bc1e\"",
-   "contentHtml": "\n    <h2 data-pose=\"\" data-off-x=\"350.41\" data-off-y=\"113.5\" style=\"left: 35.041%; top: 11.35%;\"><span class=\"t-fr\">Le pouvoir de l'IA sur Facebook</span><span class=\"t-en\" hidden=\"\">The power of AI on Facebook</span></h2>\n  <img src=\"../medias/images/ia-facebook-bebe-boue.jpg\" alt=\"Photo générée par IA d'un bébé dans la boue, publication engagement bait\" data-pose=\"\" data-off-x=\"105\" data-off-y=\"210\" style=\"left:10.5%;top:21%;height:580px;width:auto;max-width:none;border-radius:12px\">\n  <img class=\"step\" id=\"ia-reveal\" src=\"../medias/images/ia-facebook-sept-bebes.jpg\" alt=\"Photo générée par IA de sept bébés identiques dans les bras d'une femme\" data-pose=\"\" data-off-x=\"425\" data-off-y=\"210\" style=\"left:42.5%;top:21%;height:580px;width:auto;max-width:none;border-radius:12px\">"
+   "contentHtml": "\n    <h2 data-pose=\"\" data-off-x=\"350.41\" data-off-y=\"113.5\" style=\"left: 35.041%; top: 11.35%;\"><span class=\"t-fr\">Le pouvoir de l'IA sur Facebook</span><span class=\"t-en\" hidden=\"\">The power of AI on Facebook</span></h2>\n  <img src=\"../medias/images/ia-facebook-bebe-boue.jpg\" alt=\"Photo générée par IA d'un bébé dans la boue, publication engagement bait\" data-pose=\"\" data-off-x=\"221.8\" data-off-y=\"200\" style=\"left:22.18%;top:20%;height:620px;width:auto;max-width:none;border-radius:12px\">\n  <img class=\"step\" id=\"ia-reveal\" src=\"../medias/images/ia-facebook-sept-bebes.jpg\" alt=\"Photo générée par IA de sept bébés identiques dans les bras d'une femme\" data-pose=\"\" data-off-x=\"571.4\" data-off-y=\"200\" style=\"left:57.14%;top:20%;height:620px;width:auto;max-width:none;border-radius:12px\">"
   },
   {
    "id": "formation-rhetorique-niveau3#s26",
@@ -16608,7 +16592,7 @@ window.COURS_DIAPOS = {
    "formation": "masni-politique-complotisme",
    "kind": "simple",
    "attrsRaw": "class=\"slide reponse-compacte\" id=\"s-ia-facebook\" data-serie=\"serie_ef4e6cef-f509-4bfd-b2e5-e2f5e622bc1e\"",
-   "contentHtml": "\n    <h2 data-pose=\"\" data-off-x=\"350.41\" data-off-y=\"113.5\" style=\"left: 35.041%; top: 11.35%;\"><span class=\"t-fr\">Le pouvoir de l'IA sur Facebook</span><span class=\"t-en\" hidden=\"\">The power of AI on Facebook</span></h2>\n  <img src=\"../medias/images/ia-facebook-bebe-boue.jpg\" alt=\"Photo générée par IA d'un bébé dans la boue, publication engagement bait\" data-pose=\"\" data-off-x=\"105\" data-off-y=\"210\" style=\"left:10.5%;top:21%;height:580px;width:auto;max-width:none;border-radius:12px\">\n  <img class=\"step\" id=\"ia-reveal\" src=\"../medias/images/ia-facebook-sept-bebes.jpg\" alt=\"Photo générée par IA de sept bébés identiques dans les bras d'une femme\" data-pose=\"\" data-off-x=\"425\" data-off-y=\"210\" style=\"left:42.5%;top:21%;height:580px;width:auto;max-width:none;border-radius:12px\">"
+   "contentHtml": "\n    <h2 data-pose=\"\" data-off-x=\"350.41\" data-off-y=\"113.5\" style=\"left: 35.041%; top: 11.35%;\"><span class=\"t-fr\">Le pouvoir de l'IA sur Facebook</span><span class=\"t-en\" hidden=\"\">The power of AI on Facebook</span></h2>\n  <img src=\"../medias/images/ia-facebook-bebe-boue.jpg\" alt=\"Photo générée par IA d'un bébé dans la boue, publication engagement bait\" data-pose=\"\" data-off-x=\"221.8\" data-off-y=\"200\" style=\"left:22.18%;top:20%;height:620px;width:auto;max-width:none;border-radius:12px\">\n  <img class=\"step\" id=\"ia-reveal\" src=\"../medias/images/ia-facebook-sept-bebes.jpg\" alt=\"Photo générée par IA de sept bébés identiques dans les bras d'une femme\" data-pose=\"\" data-off-x=\"571.4\" data-off-y=\"200\" style=\"left:57.14%;top:20%;height:620px;width:auto;max-width:none;border-radius:12px\">"
   },
   {
    "id": "masni-politique-complotisme#masni-c4-pathos-exemples",
@@ -16900,11 +16884,11 @@ window.COURS_DIAPOS = {
   },
   {
    "id": "masni-politique-complotisme#s-motte-castrale-videos",
-   "titre": "À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décem",
+   "titre": "Montage sous-titré : d'abord la basse-cour, Mathilde Panot au meeting de Besanço",
    "formation": "masni-politique-complotisme",
    "kind": "simple",
    "attrsRaw": "class=\"slide\" id=\"s-motte-castrale-videos\" data-serie=\"serie_44e91b12-2564-44a0-b245-0f4629554a93\"",
-   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"100.00\" data-off-y=\"250\" style=\"left:10.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-01-panot-besancon-grands-parents-noel.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"520.00\" data-off-y=\"250\" style=\"left:52.000%;top:25%;width:38%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-03-panot-convaincre-parents-grands-parents.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">À gauche, la basse-cour : Mathilde Panot au meeting de Besançon, mardi 1er décembre 2026 (« si ça fonctionne sur un vote au Sénat, ça fonctionne aussi pour un vote pour le pays »). À droite, le repli sur la motte : son interview dans « Le 7.40 » de franceinfo, le 3 décembre 2026, qu'elle a reprise sur X (« j'appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents… je ne dis pas de ne plus aller voir »).</div>\n"
+   "contentHtml": "\n  <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"200\" data-off-y=\"180\" style=\"left:20%;top:18%;width:60%;max-width:none;aspect-ratio:16/9;\"><video src=\"../medias/video/actu-2026-12-03-panot-motte-castrale-montage.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n  <div class=\"speaker-notes\" hidden=\"\">Montage sous-titré : d'abord la basse-cour, Mathilde Panot au meeting de Besançon, mardi 1er décembre 2026 (« si ça fonctionne sur un vote au Sénat, ça fonctionne aussi pour un vote pour le pays ») ; puis « Le lendemain » ; puis la séquence franceinfo (Antoine Léaument) et le repli sur la motte : son interview dans « Le 7.40 » de franceinfo, le 3 décembre 2026 (« j'appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents… »).</div>\n"
   },
   {
    "id": "masni-politique-complotisme#s-hyperbole",
@@ -22513,5 +22497,5 @@ window.COURS_DIAPOS = {
   }
  ],
  "source": "fichiers",
- "genere": "2026-12-03"
+ "genere": "2026-12-05"
 };
