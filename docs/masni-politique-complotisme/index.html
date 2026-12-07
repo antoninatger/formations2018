@@ -800,9 +800,11 @@ html.vp-sans-telephone #deck .slide.quiz-complot:not(.editing) > .imgcard-full{g
 #s-devinette-calcul input.dc-case:focus{box-shadow:0 0 0 6px rgba(245,185,66,.25)}
 #s-devinette-calcul .dc-euro{font:800 64px "Baloo 2",Nunito,sans-serif;color:var(--tx);margin:0}
 #s-devinette-calcul .dc-grille:has(.dc-balle:placeholder-shown) .dc-raquette,#s-devinette-calcul .dc-grille:has(.dc-balle:placeholder-shown) .dc-total{color:transparent}
+#s-devinette-calcul .dc-libelle{font:800 48px "Baloo 2",Nunito,sans-serif;color:var(--mu);margin:0;text-align:right;max-width:none}
+#s-devinette-calcul .dc-cible{border-color:var(--acc2)}
 #s-devinette-calcul .dc-dix{font:800 34px "Baloo 2",Nunito,sans-serif;color:var(--acc2);margin:-22px 0 -22px;text-align:center;grid-column:3}
 </style>
-    <div class="dc-grille" data-pose="" data-off-x="338" data-off-y="218" style="left:33.8%;top:21.8%"
+    <div class="dc-grille" data-pose="" data-off-x="338" data-off-y="160" style="left:33.8%;top:16%"
       oninput="var s=this.closest('section'),v=s.querySelector('.dc-balle').value.replace(',','.').trim(),b=parseFloat(v),f=function(n){return n.toLocaleString('fr-FR',{maximumFractionDigits:2})},ok=v!==''&amp;&amp;!isNaN(b);s.querySelector('.dc-raquette').textContent=ok?f(b+10):'';s.querySelector('.dc-total').textContent=ok?f(b+b+10):''">
       <div class="dc-objets"><img src="../medias/images/balle-tennis.png" alt="Balle de tennis" style="height:110px;width:auto"></div>
       <p class="dc-egal">=</p>
@@ -820,6 +822,11 @@ html.vp-sans-telephone #deck .slide.quiz-complot:not(.editing) > .imgcard-full{g
       <div class="dc-objets"><img src="../medias/images/balle-tennis.png" alt="Balle de tennis" style="height:80px;width:auto"><span class="dc-plus">+</span><img src="../medias/images/raquette-contour.png" alt="Raquette de tennis" style="height:130px;width:auto"></div>
       <p class="dc-egal">=</p>
       <div class="dc-case dc-total"></div>
+      <p class="dc-euro">€</p>
+
+      <p class="dc-libelle"><span class="t-fr">Prix total</span><span class="t-en" hidden="">Total price</span></p>
+      <p class="dc-egal">=</p>
+      <div class="dc-case dc-cible">12</div>
       <p class="dc-euro">€</p>
     </div>
     <div class="speaker-notes" hidden="">Taper un prix dans la case de la balle : la raquette (balle + 10 €) et le total (balle + raquette) se calculent tout seuls. Essayer 2 : raquette 12, total 14, ça ne marche pas. Essayer 1 : raquette 11, total 12. La virgule est acceptée (0,5 donne 10,5 et 11).</div>
