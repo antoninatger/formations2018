@@ -3697,6 +3697,25 @@ function createDeckEngine(config) {
     onglets.appendChild(tailles);
     choisirTailleVignettes(tailleVignettesRetenue(), true);
 
+    // ── La grille épurée (7 décembre) ───────────────────────────────────────────────
+    // Antonin : « je veux qu'on ne voie que les slides (qu'on peut déplacer) et un bouton
+    // pour faire apparaître les coches qu'on active ou pas ». Par défaut, chaque carte de
+    // « Cette formation » ne montre plus que sa vignette et son numéro ; ce bouton fait
+    // revenir les cases. Une diapo désactivée reste visible, grisée.
+    const coches = document.createElement('button');
+    coches.type = 'button';
+    coches.className = 'ed-vue-coches';
+    coches.textContent = '☑ Coches';
+    coches.title = 'Afficher ou cacher les cases pour activer ou désactiver des diapos';
+    coches.setAttribute('aria-pressed', 'false');
+    coches.addEventListener('click', () => {
+      const on = modal.getAttribute('data-coches') !== 'on';
+      if (on) modal.setAttribute('data-coches', 'on'); else modal.removeAttribute('data-coches');
+      coches.classList.toggle('actif', on);
+      coches.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    onglets.insertBefore(coches, tailles);
+
     // ── Le dossier Cours, là où il sert (11 septembre) ──────────────────────────────
     // Antonin, la veille au soir : « on m'a dit que je ne pouvais que la copier car Cours
     // n'est pas connecté, comment ça se fait ? », puis « je veux aussi pouvoir créer de
@@ -3838,6 +3857,8 @@ function createDeckEngine(config) {
     });
     grid.hidden = (cle !== 'grille');
     vue.hidden = (cle !== 'toutes');
+    const btnCoches = modal.querySelector('.ed-vue-coches');
+    if (btnCoches) btnCoches.hidden = (cle !== 'grille');
     majBarreSelection();
     const vs = document.getElementById('vue-series');
     if (vs) vs.hidden = (cle !== 'series');
@@ -17156,6 +17177,24 @@ body.presenter-view{overflow:auto;height:auto;background:var(--bg,#111827);color
 #admin-modal[data-vignettes="mini"] .admin-title-input,#admin-modal[data-vignettes="mini"] .admin-edit-btn{font-size:.7rem;padding:4px 6px;margin-top:5px;}
 #admin-modal[data-vignettes="mini"] .admin-card-drag{padding:0 0 4px;}
 #admin-modal .admin-card.ed-neuve{outline:3px solid var(--acc,#4f7cff);outline-offset:2px;}
+/* La grille épurée (7 décembre) : seulement les vignettes (et leur numéro) ; le bouton
+   « ☑ Coches » fait revenir les cases. Une diapo désactivée se voit grisée. */
+#admin-modal .ed-vue-onglets .ed-vue-coches{margin-left:auto;}
+#admin-modal .ed-vue-onglets .ed-vue-coches[hidden]{display:none;}
+#admin-modal .ed-vue-onglets .ed-vue-coches:not([hidden]) + .ed-vue-tailles{margin-left:12px;}
+#admin-modal .ed-vue-onglets .ed-vue-coches.actif{border-color:var(--acc,#4f7cff);color:var(--tx,#eef2fb);background:rgba(79,124,255,.14);}
+#admin-modal .admin-grid > .admin-card .admin-card-drag,
+#admin-modal .admin-grid > .admin-card .admin-title-input,
+#admin-modal .admin-grid > .admin-card .admin-edit-btn,
+#admin-modal .admin-grid > .admin-card .aid,
+#admin-modal .admin-grid > .admin-card .admin-card-serie,
+#admin-modal .admin-grid > .admin-card .admin-card-branche{display:none;}
+#admin-modal:not([data-coches="on"]) .admin-grid > .admin-card input[type=checkbox],
+#admin-modal:not([data-coches="on"]) .admin-grid > .admin-card .admin-card-del{display:none;}
+#admin-modal .admin-grid > .admin-card{padding:6px;}
+#admin-modal .admin-grid > .admin-card .an{top:10px;left:10px;}
+#admin-modal .admin-grid > .admin-card input[type=checkbox]{top:10px;right:10px;}
+#admin-modal .admin-grid > .admin-card.hidden-slide .admin-thumb-frame{opacity:.3;filter:grayscale(1);}
 /* 18 octobre : changer l'ordre, lisiblement. Le bandeau et la barre passent AU-DESSUS des
    numéros et étiquettes des cartes, qui leur glissaient dessus en défilant (le bouton
    « Enregistrer » disparaissait sous un « #25 »). */
