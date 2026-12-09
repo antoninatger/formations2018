@@ -31,7 +31,8 @@ window.COURS_DIAPOS = {
   "parcours-cm1-cm2": "Parcours Fake News & Esprit critique : CM1-CM2",
   "parler-a-un-complotiste": "Parler à un complotiste",
   "reserve": "Réserve : diapos mises de côté",
-  "serie-liste-des-biais": "Série : la liste des biais cognitifs"
+  "serie-liste-des-biais": "Série : la liste des biais cognitifs",
+  "les-mots-pour-gagner": "Les mots pour gagner : comment les candidats façonnent leur discours"
  },
  "diapos": [
   {
@@ -20441,6 +20442,14 @@ window.COURS_DIAPOS = {
    "kind": "simple",
    "attrsRaw": "class=\"slide\" id=\"biais-liste-nouveaux-groupe\" data-serie=\"serie_85d128e2-8811-4043-8ebd-541dc02dd865\"",
    "contentHtml": "<h2 data-pose=\"\" data-off-x=\"100\" data-off-y=\"90\" style=\"left:10%;top:9%;width:80%;max-width:none;font-size:56px\"><span class=\"t-fr\">Nouveaux biais : le groupe et les autres</span><span class=\"t-en\" hidden=\"\"></span></h2><ul data-pose=\"\" data-off-x=\"100\" data-off-y=\"230\" style=\"left:10%;top:23%;width:38%;max-width:none;font-size:34px;text-align:left\"><li><span class=\"t-fr\">Favoritisme de groupe</span><span class=\"t-en\" hidden=\"\"></span></li><li><span class=\"t-fr\">Homogénéité de l’exogroupe</span><span class=\"t-en\" hidden=\"\"></span></li><li><span class=\"t-fr\">Pensée de groupe</span><span class=\"t-en\" hidden=\"\"></span></li><li><span class=\"t-fr\">Effet Pygmalion</span><span class=\"t-en\" hidden=\"\"></span></li></ul><ul data-pose=\"\" data-off-x=\"520\" data-off-y=\"230\" style=\"left:52%;top:23%;width:38%;max-width:none;font-size:34px;text-align:left\"><li><span class=\"t-fr\">Effet Benjamin Franklin</span><span class=\"t-en\" hidden=\"\"></span></li><li><span class=\"t-fr\">Biais d’automatisation</span><span class=\"t-en\" hidden=\"\"></span></li><li><span class=\"t-fr\">Biais de projection</span><span class=\"t-en\" hidden=\"\"></span></li></ul>"
+  },
+  {
+   "id": "les-mots-pour-gagner#s0",
+   "titre": "Les mots pour gagner : comment les candidats façonnent leur discours",
+   "formation": "les-mots-pour-gagner",
+   "kind": "simple",
+   "attrsRaw": "id=\"s0\" class=\"slide short cover\"",
+   "contentHtml": "<div class=\"logo\">🗳️</div><h1><span class=\"t-fr\">Les mots pour gagner : comment les candidats façonnent leur discours</span><span class=\"t-en\" hidden=\"\">Les mots pour gagner : comment les candidats façonnent leur discours</span></h1><ul class=\"objectifs\"><li><span class=\"t-fr\"><b>1.</b> Premier objectif.</span><span class=\"t-en\" hidden=\"\"><b>1.</b> Premier objectif.</span></li><li><span class=\"t-fr\"><b>2.</b> Deuxième objectif.</span><span class=\"t-en\" hidden=\"\"><b>2.</b> Deuxième objectif.</span></li></ul>"
   }
  ],
  "series": [
@@ -22465,5 +22474,5 @@ window.COURS_DIAPOS = {
   }
  ],
  "source": "fichiers",
- "genere": "2026-12-08"
+ "genere": "2026-12-09"
 };
