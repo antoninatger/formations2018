@@ -981,6 +981,7 @@ window.COURS_MEDIA = {
         "mcdo-osaka-titre.jpg",
         "meduse-immortelle.jpg",
         "milliard-or-titre.jpg",
+        "musk-trump-butler-saut.jpg",
         "mute-news-gaza.jpg",
         "mute-news-soudan.jpg",
         "mute-news-ukraine.jpg",
