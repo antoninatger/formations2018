@@ -979,6 +979,18 @@
                 </div>
             </div>
 
+            <div class="module" data-module="astroturfing">
+                <div class="module-titre">Astroturfing ou pas&nbsp;?</div>
+                <div class="module-corps">
+                    <p class="module-consigne">Six situations. Lesquelles sont de l'astroturfing&nbsp;?</p>
+                    <div id="astro-questions"></div>
+                    <div class="m-score" id="astro-score" hidden></div>
+                </div>
+                <div class="module-papier">
+                    <p><strong>Astroturfing ou pas&nbsp;?</strong> Six situations : des militants bénévoles, des figurants payés, des faux comptes, une association financée en secret, une influenceuse en partenariat affiché, des adhérents qui relaient leur parti. Le critère : l'astroturfing fait croire à un mouvement spontané en cachant qui est derrière. Être nombreux, organisé ou payé ne suffit pas.</p>
+                </div>
+            </div>
+
             <div class="accordion-item">
                 <div class="accordion-header">
                     <span>La Fabrique du Doute (Agnotologie)</span>
@@ -1283,6 +1295,48 @@
             });
         }
 
+
+        construireQuiz('astro-questions', 'astro-score', [
+            {
+                enonce: 'Des militants bénévoles organisent une marche pour le climat et relaient l’appel en masse sur leurs comptes.',
+                options: ['Astroturfing', 'Pas d’astroturfing'],
+                bonne: 1,
+                explication: '<strong>Pas d’astroturfing.</strong> La mobilisation est réelle et coordonnée à visage découvert. Être organisé n’est pas simuler.'
+            },
+            {
+                enonce: 'Des figurants payés se font passer pour des habitants en colère lors d’une réunion publique.',
+                options: ['Astroturfing', 'Pas d’astroturfing'],
+                bonne: 0,
+                explication: '<strong>Astroturfing.</strong> On fabrique une colère « populaire » qui n’existe pas, en cachant qui paie.'
+            },
+            {
+                enonce: 'Une agence gère 500 faux comptes qui publient le même message sous un même hashtag.',
+                options: ['Astroturfing', 'Pas d’astroturfing'],
+                bonne: 0,
+                explication: '<strong>Astroturfing.</strong> C’est le cas d’école : un seul acteur se fait passer pour une foule.'
+            },
+            {
+                enonce: 'Une association « de citoyens » est financée en secret par l’industriel que sa cause arrange.',
+                options: ['Astroturfing', 'Pas d’astroturfing'],
+                bonne: 0,
+                explication: '<strong>Astroturfing.</strong> Les membres peuvent être sincères. Ce qui trompe, c’est le financement caché, qui fait passer un intérêt privé pour une cause citoyenne.'
+            },
+            {
+                enonce: 'Une influenceuse payée par une marque en fait la promotion, avec la mention « partenariat ».',
+                options: ['Astroturfing', 'Pas d’astroturfing'],
+                bonne: 1,
+                explication: '<strong>Pas d’astroturfing.</strong> C’est de la publicité, et elle est signalée. Sans la mention, ce serait de la publicité déguisée, interdite en France, mais une personne seule ne simule pas un mouvement.'
+            },
+            {
+                enonce: 'Un parti demande à ses adhérents de partager ses publications, sous leur vrai nom.',
+                options: ['Astroturfing', 'Pas d’astroturfing'],
+                bonne: 1,
+                explication: '<strong>Pas d’astroturfing.</strong> C’est du militantisme organisé et assumé. Cela s’en rapprocherait si on leur demandait de cacher leur appartenance au parti pour passer pour de simples citoyens.'
+            }
+        ], {
+            parfait: 'Sans faute. Le critère n’est ni le nombre, ni l’argent, ni l’organisation : c’est de cacher qui est derrière.',
+            imparfait: 'Le critère n’est ni le nombre, ni l’argent, ni l’organisation : c’est de faire passer pour spontané ce qui est orchestré en cachant qui est derrière.'
+        });
 
         construireQuiz('tech-questions', 'tech-score', [
             {
