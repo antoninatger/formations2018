@@ -47,6 +47,31 @@ header .back:hover{border-color:var(--acc2);}
 
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center;}
 .filters label{font-size:.78rem;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-right:2px;}
+
+/* Les trois filtres sont des menus repliés : on voit « Toutes », un clic déplie toutes
+   les pastilles. Dépliées en permanence, les formations et les étiquettes occupaient la
+   moitié de l'écran avant la première vignette. */
+.menu{position:relative;}
+.menu[hidden]{display:none;}
+.menu-bouton{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--bord);
+  color:var(--tx);border-radius:12px;padding:8px 14px;font-size:.88rem;font-weight:700;cursor:pointer;}
+.menu-bouton:hover,.menu.ouvert .menu-bouton{border-color:var(--acc2);}
+.menu-bouton .menu-nom{font-size:.72rem;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;}
+.menu-bouton .fleche{font-size:.7rem;color:var(--mu);transition:transform .15s;}
+.menu.ouvert .menu-bouton .fleche{transform:rotate(180deg);}
+.menu-bouton.filtre-actif{background:rgba(167,139,250,.18);border-color:var(--acc);}
+.menu-panneau{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:max-content;max-width:min(680px,90vw);
+  max-height:60vh;overflow:auto;display:flex;flex-wrap:wrap;gap:8px;padding:12px;margin:0;
+  background:var(--bg2);border:1px solid var(--bord);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);}
+.menu-panneau[hidden]{display:none;}
+
+/* La taille des vignettes : quatre crans, retenus d'une visite à l'autre. */
+.tailles{display:flex;border:1px solid var(--bord);border-radius:12px;overflow:hidden;}
+.tailles button{background:var(--panel);border:none;border-right:1px solid var(--bord);color:var(--mu);
+  padding:8px 12px;font-size:.8rem;font-weight:700;cursor:pointer;}
+.tailles button:last-child{border-right:none;}
+.tailles button.active{background:linear-gradient(135deg,var(--acc),#7c5ce0);color:#160a2e;}
+.tailles button:hover:not(.active){color:var(--tx);}
 .chip{background:var(--panel);border:1px solid var(--bord);color:var(--tx);border-radius:20px;padding:6px 14px;
   font-size:.85rem;font-weight:700;cursor:pointer;user-select:none;}
 .chip.active{background:linear-gradient(135deg,var(--acc),#7c5ce0);color:#160a2e;border-color:transparent;}
@@ -64,7 +89,7 @@ header .back:hover{border-color:var(--acc2);}
 .message{flex:1;min-width:240px;font-size:.85rem;color:var(--acc2);min-height:1.2em;}
 
 main{padding:20px;}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--taille-vignette,260px),1fr));gap:16px;}
 .card{background:var(--panel);border:1px solid var(--bord);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
   /* Sans align-self, une palette depliee etirerait toutes les cartes de sa rangee. */
   align-self:start;}
@@ -73,7 +98,14 @@ main{padding:20px;}
 .card .thumb img,.card .thumb video,
 .sas-card .thumb img,.sas-card .thumb video{width:100%;height:100%;object-fit:contain;}
 .card .meta{padding:10px 12px;display:flex;flex-direction:column;gap:6px;}
-.card .fname{font-size:.8rem;font-weight:700;word-break:break-all;}
+.card .fname{font-size:.95rem;font-weight:800;line-height:1.25;overflow-wrap:anywhere;}
+.card .fdate{font-size:.72rem;color:var(--mu);font-weight:700;}
+/* Une vidéo n'est chargée que lorsqu'elle arrive à l'écran, et quatre à la fois au plus :
+   avant, les 146 vidéos demandaient leur première image toutes ensemble à l'ouverture. */
+.card .thumb .attente{color:var(--mu);font-size:2.4rem;opacity:.5;}
+.card .thumb.son{flex-direction:column;gap:10px;padding:12px;}
+.card .thumb.son .note{font-size:3rem;color:var(--acc);opacity:.8;}
+.card .thumb.son audio{width:100%;height:auto;}
 .card .flabel{font-size:.7rem;color:var(--acc2);font-weight:700;}
 .card .badge-neuf{font-size:.7rem;font-weight:800;color:var(--ok);}
 
@@ -148,22 +180,33 @@ main{padding:20px;}
     <button type="button" id="btn-connect">Connecter le dossier Cours</button>
   </div>
 
-  <div class="filters" id="filtres-formation">
-    <label>Formation</label>
-    <!-- pastilles injectées en JS -->
-  </div>
-  <div class="filters" id="filtres-etiquette">
-    <label>Étiquette</label>
-    <!-- pastilles injectées en JS -->
-  </div>
   <div class="filters">
-    <label>Type</label>
-    <span class="chip active" data-type="tout">Tout</span>
-    <span class="chip" data-type="image">Images</span>
-    <span class="chip" data-type="video">Vidéos</span>
-    <div class="search"><input type="text" id="search-input" placeholder="Filtrer par nom de fichier…"></div>
+    <div class="menu" id="menu-formation">
+      <button type="button" class="menu-bouton" aria-expanded="false"><span class="menu-nom">Formation</span><span class="menu-valeur">Toutes</span><span class="fleche">▼</span></button>
+      <div class="menu-panneau" id="filtres-formation" hidden><!-- pastilles injectées en JS --></div>
+    </div>
+    <div class="menu" id="menu-etiquette">
+      <button type="button" class="menu-bouton" aria-expanded="false"><span class="menu-nom">Étiquette</span><span class="menu-valeur">Toutes</span><span class="fleche">▼</span></button>
+      <div class="menu-panneau" id="filtres-etiquette" hidden><!-- pastilles injectées en JS --></div>
+    </div>
+    <div class="menu" id="menu-type">
+      <button type="button" class="menu-bouton" aria-expanded="false"><span class="menu-nom">Type</span><span class="menu-valeur">Tous</span><span class="fleche">▼</span></button>
+      <div class="menu-panneau" id="filtres-type" hidden>
+        <span class="chip active" data-type="tout">Tous</span>
+        <span class="chip" data-type="image">Images</span>
+        <span class="chip" data-type="video">Vidéos</span>
+        <span class="chip" data-type="audio">Sons</span>
+      </div>
+    </div>
+    <div class="search"><input type="text" id="search-input" placeholder="Chercher un titre…"></div>
+    <div class="tailles" id="tailles" role="group" aria-label="Taille des vignettes">
+      <button type="button" data-taille="petite">Petites</button>
+      <button type="button" data-taille="moyenne">Moyennes</button>
+      <button type="button" data-taille="grande">Grandes</button>
+      <button type="button" data-taille="geante">Très grandes</button>
+    </div>
     <button type="button" class="ajouter" id="btn-ajouter" disabled>Ajouter des médias</button>
-    <input type="file" id="fichiers" multiple accept="image/*,video/*" hidden>
+    <input type="file" id="fichiers" multiple accept="image/*,video/*,audio/*" hidden>
   </div>
   <div class="barre-bas">
     <span class="count" id="count"></span>
@@ -215,7 +258,7 @@ main{padding:20px;}
 (function () {
   var Storage = window.CoursAdmin && window.CoursAdmin.Storage;
   var RACINE_MEDIAS = 'medias/';
-  var SOUS_DOSSIERS = [['images', 'image'], ['video', 'video']];
+  var SOUS_DOSSIERS = [['images', 'image'], ['video', 'video'], ['audio', 'audio']];
   var CLE_DERNIER = 'cours-admin-dernier-dossier'; // la même que l'atelier : un seul dossier de référence
 
   var etat = { recherche: '', type: 'tout', etiquette: '*', formation: '*' };
@@ -254,6 +297,7 @@ main{padding:20px;}
       };
       (f.images || []).forEach(function (n) { ajouter(n, 'images', 'image'); });
       (f.videos || []).forEach(function (n) { ajouter(n, 'video', 'video'); });
+      (f.audios || []).forEach(function (n) { ajouter(n, 'audio', 'audio'); });
     });
     return Array.from(par.values());
   }
@@ -375,13 +419,16 @@ main{padding:20px;}
   // relecture complète de etiquettes.json par clic sur une pastille.
   var EXT_IMAGE = /\.(jpe?g|png|gif|webp|avif|svg)$/i;
   var EXT_VIDEO = /\.(mp4|webm|mov|m4v|ogv)$/i;
+  var EXT_AUDIO = /\.(mp3|wav|m4a|ogg|oga|aac|flac)$/i;
 
   function typeDuFichier(f) {
     if (/^image\//.test(f.type || '')) return 'image';
     if (/^video\//.test(f.type || '')) return 'video';
+    if (/^audio\//.test(f.type || '')) return 'audio';
     // Un fichier venu d'un disque réseau arrive parfois sans type MIME : l'extension tranche.
     if (EXT_IMAGE.test(f.name)) return 'image';
     if (EXT_VIDEO.test(f.name)) return 'video';
+    if (EXT_AUDIO.test(f.name)) return 'audio';
     return null;
   }
 
@@ -402,8 +449,8 @@ main{padding:20px;}
     for (var i = 0; i < fichiers.length; i++) {
       var f = fichiers[i];
       var type = typeDuFichier(f);
-      if (!type) { refusDepot.push('« ' + f.name + ' » n’est ni une image ni une vidéo'); continue; }
-      var sous = type === 'image' ? 'images' : 'video';
+      if (!type) { refusDepot.push('« ' + f.name + ' » n’est ni une image ni une vidéo ni un son'); continue; }
+      var sous = type === 'image' ? 'images' : (type === 'audio' ? 'audio' : 'video');
       var cle = sous + '/' + f.name;
       if (sas.some(function (s) { return s.cle === cle; })) {
         refusDepot.push('« ' + f.name + ' » est déjà dans le sas');
@@ -605,6 +652,12 @@ main{padding:20px;}
       img.src = s.apercu;
       img.alt = '';
       thumb.appendChild(img);
+    } else if (s.type === 'audio') {
+      var son = document.createElement('audio');
+      son.src = s.apercu;
+      son.preload = 'none';
+      son.controls = true;
+      thumb.appendChild(son);
     } else {
       var vid = document.createElement('video');
       vid.src = s.apercu + '#t=0.1';
@@ -795,6 +848,7 @@ main{padding:20px;}
     b.addEventListener('click', function () {
       etat[champ] = cle;
       if (champ === 'formation') rendreFiltreFormations(); else rendreFiltreEtiquettes();
+      fermerMenus();
       rendre();
     });
     conteneur.appendChild(b);
@@ -802,34 +856,169 @@ main{padding:20px;}
 
   function rendreFiltreFormations() {
     var c = el('filtres-formation');
-    c.innerHTML = '<label>Formation</label>';
-    if (!usagesConnus) { c.style.display = 'none'; return; }
-    c.style.display = '';
+    c.innerHTML = '';
+    el('menu-formation').hidden = !usagesConnus;
+    majMenus();
+    if (!usagesConnus) return;
     pastille(c, '*', 'Toutes', 'formation');
     // Le nom court, celui-la meme que la ligne « utilisee dans niveau2 » d'une carte : les
     // intitules complets tenaient sur deux lignes et repoussaient la grille hors de l'ecran.
     formations.forEach(function (f) {
-      pastille(c, nomCourtFormation(f.id), nomCourtFormation(f.id), 'formation', f.label);
+      pastille(c, nomCourtFormation(f.id), titreLisible(nomCourtFormation(f.id)).titre, 'formation', f.label);
     });
     pastille(c, '', 'Non utilisés', 'formation');
+    majMenus();
   }
 
   function rendreFiltreEtiquettes() {
     var c = el('filtres-etiquette');
-    c.innerHTML = '<label>Étiquette</label>';
+    c.innerHTML = '';
     // Étiquettes illisibles (file:// sans dossier connecté) : pas de rangée du tout. Une
     // pastille « Sans étiquette » affirmerait que 247 médias n'en portent aucune, ce qui
     // est faux — on ne sait simplement pas.
-    if (!etiq.lisible && !vocabulaire.length) { c.style.display = 'none'; return; }
-    c.style.display = '';
-    pastille(c, '*', 'Toutes', 'etiquette');
-    pastille(c, '', 'Sans étiquette', 'etiquette');
-    vocabulaire.forEach(function (t) { pastille(c, t, t, 'etiquette'); });
+    var lisibles = etiq.lisible || vocabulaire.length;
+    el('menu-etiquette').hidden = !lisibles;
+    if (lisibles) {
+      pastille(c, '*', 'Toutes', 'etiquette');
+      pastille(c, '', 'Sans étiquette', 'etiquette');
+      vocabulaire.forEach(function (t) { pastille(c, t, t, 'etiquette'); });
+    }
+    majMenus();
   }
 
   function rendreFiltreTypes() {
+    // « Sons » n'est proposé que s'il y a des sons : une pastille qui donne toujours zéro
+    // ferait croire à une panne.
+    var sons = medias.some(function (m) { return m.type === 'audio'; });
     document.querySelectorAll('.chip[data-type]').forEach(function (c) {
       c.classList.toggle('active', c.dataset.type === etat.type);
+      if (c.dataset.type === 'audio') c.hidden = !sons && etat.type !== 'audio';
+    });
+    majMenus();
+  }
+
+  // ── Les menus repliés ──────────────────────────────────────────────────────────────
+  // Le bouton dit le choix en cours (« Toutes », ou la formation retenue) ; le clic
+  // déplie les pastilles ; choisir, cliquer ailleurs ou Échap replie.
+  var LIBELLES_TYPE = { tout: 'Tous', image: 'Images', video: 'Vidéos', audio: 'Sons' };
+  function majMenus() {
+    var valeurs = {
+      'menu-formation': etat.formation === '*' ? 'Toutes' : (etat.formation === '' ? 'Non utilisés' : titreLisible(etat.formation).titre),
+      'menu-etiquette': etat.etiquette === '*' ? 'Toutes' : (etat.etiquette === '' ? 'Sans étiquette' : etat.etiquette),
+      'menu-type': LIBELLES_TYPE[etat.type] || etat.type,
+    };
+    var actifs = { 'menu-formation': etat.formation !== '*', 'menu-etiquette': etat.etiquette !== '*', 'menu-type': etat.type !== 'tout' };
+    Object.keys(valeurs).forEach(function (id) {
+      var m = el(id);
+      m.querySelector('.menu-valeur').textContent = valeurs[id];
+      m.querySelector('.menu-bouton').classList.toggle('filtre-actif', actifs[id]);
+    });
+  }
+  function fermerMenus(sauf) {
+    document.querySelectorAll('.menu').forEach(function (m) {
+      if (m === sauf) return;
+      m.classList.remove('ouvert');
+      m.querySelector('.menu-panneau').hidden = true;
+      m.querySelector('.menu-bouton').setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.querySelectorAll('.menu').forEach(function (m) {
+    m.querySelector('.menu-bouton').addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var ouvrir = !m.classList.contains('ouvert');
+      fermerMenus(m);
+      m.classList.toggle('ouvert', ouvrir);
+      m.querySelector('.menu-panneau').hidden = !ouvrir;
+      this.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest || !ev.target.closest('.menu')) fermerMenus();
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermerMenus(); });
+
+  // ── La taille des vignettes ────────────────────────────────────────────────────────
+  var TAILLES = { petite: 180, moyenne: 260, grande: 380, geante: 560 };
+  var CLE_TAILLE = 'cours-mediatheque-taille';
+  function appliquerTaille(t) {
+    if (!TAILLES[t]) t = 'moyenne';
+    document.documentElement.style.setProperty('--taille-vignette', TAILLES[t] + 'px');
+    document.querySelectorAll('#tailles button').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.taille === t);
+    });
+    try { localStorage.setItem(CLE_TAILLE, t); } catch (e) { /* stockage indisponible */ }
+  }
+  document.querySelectorAll('#tailles button').forEach(function (b) {
+    b.addEventListener('click', function () { appliquerTaille(b.dataset.taille); });
+  });
+  appliquerTaille((function () { try { return localStorage.getItem(CLE_TAILLE); } catch (e) { return null; } })());
+
+  // ── Le titre lisible ───────────────────────────────────────────────────────────────
+  // « actu-2026-01-11-francis-lalanne-brigitte-macron-preuve.mp4 » s'affiche
+  // « Francis lalanne brigitte macron preuve », avec « Actu du 11 janvier 2026 » en
+  // dessous. Le nom du fichier reste en infobulle et dans la recherche.
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
+    'septembre', 'octobre', 'novembre', 'décembre'];
+  function titreLisible(nom) {
+    var base = String(nom).replace(/\.[a-z0-9]{2,5}$/i, '');
+    var date = '';
+    var d = base.match(/^(actu)[-_](\d{4})-(\d{2})-(\d{2})[-_]?(.*)$/i);
+    if (d && +d[3] >= 1 && +d[3] <= 12) {
+      date = 'Actu du ' + parseInt(d[4], 10) + ' ' + MOIS[+d[3] - 1] + ' ' + d[2];
+      base = d[5];
+    }
+    var t = base.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    // « l affaire » redevient « l'affaire », « d un » « d'un ».
+    t = t.replace(/(^|\s)([ldjmnstc]|qu) (?=[aeiouyhéèêàâîôû])/gi, "$1$2'");
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    return { titre: t || String(nom), date: date };
+  }
+
+  // ── Les vidéos à la demande ────────────────────────────────────────────────────────
+  var MAX_VIDEOS_EN_COURS = 4;
+  var fileVideos = [];
+  var videosEnCours = 0;
+  var observateur = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      observateur.unobserve(e.target);
+      fileVideos.push(e.target);
+    });
+    lancerVideos();
+  }, { rootMargin: '300px 0px' }) : null;
+
+  function lancerVideos() {
+    while (videosEnCours < MAX_VIDEOS_EN_COURS && fileVideos.length) {
+      var thumb = fileVideos.shift();
+      if (!thumb.isConnected || thumb.querySelector('video')) continue;
+      chargerVideo(thumb);
+    }
+  }
+  function chargerVideo(thumb) {
+    videosEnCours++;
+    var fini = false;
+    var suivante = function () {
+      if (fini) return;
+      fini = true;
+      videosEnCours--;
+      lancerVideos();
+    };
+    var vid = document.createElement('video');
+    vid.preload = 'metadata';
+    vid.muted = true;
+    vid.controls = true;
+    vid.addEventListener('loadeddata', suivante);
+    vid.addEventListener('error', suivante);
+    setTimeout(suivante, 5000); // une vidéo lente ne bloque pas les suivantes
+    // « #t=0.1 » demande la première image : sans elle, la vignette reste noire.
+    vid.src = thumb.dataset.src + '#t=0.1';
+    thumb.innerHTML = '';
+    thumb.appendChild(vid);
+  }
+  function surveillerVideos(racine) {
+    fileVideos = fileVideos.filter(function (t) { return t.isConnected; });
+    racine.querySelectorAll('.thumb[data-src]').forEach(function (t) {
+      if (observateur) observateur.observe(t); else chargerVideo(t);
     });
   }
 
@@ -927,23 +1116,40 @@ main{padding:20px;}
       img.src = m.apercu || m.chemin;
       img.alt = '';
       thumb.appendChild(img);
+    } else if (m.type === 'audio') {
+      thumb.classList.add('son');
+      var note = document.createElement('div');
+      note.className = 'note';
+      note.textContent = '♪';
+      thumb.appendChild(note);
+      var son = document.createElement('audio');
+      son.src = m.apercu || m.chemin;
+      son.preload = 'none';
+      son.controls = true;
+      thumb.appendChild(son);
     } else {
-      var vid = document.createElement('video');
-      // « #t=0.1 » demande la première image : sans elle, et sans préchargement, la vignette
-      // d'une vidéo reste un rectangle noir.
-      vid.src = (m.apercu || m.chemin) + '#t=0.1';
-      vid.preload = 'metadata';
-      vid.muted = true;
-      vid.controls = true;
-      thumb.appendChild(vid);
+      // La vidéo elle-même n'est créée qu'à l'arrivée de la carte à l'écran.
+      thumb.setAttribute('data-src', m.apercu || m.chemin);
+      var attente = document.createElement('div');
+      attente.className = 'attente';
+      attente.textContent = '▶';
+      thumb.appendChild(attente);
     }
 
     var meta = document.createElement('div');
     meta.className = 'meta';
+    var lisible = titreLisible(m.nom);
     var nom = document.createElement('div');
     nom.className = 'fname';
-    nom.textContent = m.nom;
+    nom.textContent = lisible.titre;
+    nom.title = m.nom;
     meta.appendChild(nom);
+    if (lisible.date) {
+      var quand = document.createElement('div');
+      quand.className = 'fdate';
+      quand.textContent = lisible.date;
+      meta.appendChild(quand);
+    }
     if (m.neuf) {
       var badge = document.createElement('div');
       badge.className = 'badge-neuf';
@@ -958,7 +1164,7 @@ main{padding:20px;}
     meta.appendChild(usage);
     meta.appendChild(zoneEtiquettes({
       cle: m.cle,
-      titre: m.nom,
+      titre: lisible.titre,
       portees: etiq.table[m.cle] || [],
       vide: etiq.lisible ? 'sans étiquette' : 'étiquettes non lisibles',
       basculer: function (nom) { basculerEtiquette(m, nom); },
@@ -972,7 +1178,7 @@ main{padding:20px;}
   function rendre() {
     var vus = medias.filter(function (m) {
       if (etat.type !== 'tout' && m.type !== etat.type) return false;
-      if (etat.recherche && m.nom.toLowerCase().indexOf(etat.recherche) === -1) return false;
+      if (etat.recherche && (m.nom + ' ' + titreLisible(m.nom).titre).toLowerCase().indexOf(etat.recherche) === -1) return false;
       if (etat.formation === '') { if ((m.usages || []).length) return false; }
       else if (etat.formation !== '*' && (m.usages || []).indexOf(etat.formation) === -1) return false;
       var t = etiq.table[m.cle] || [];
@@ -985,6 +1191,7 @@ main{padding:20px;}
     var frag = document.createDocumentFragment();
     vus.forEach(function (m) { frag.appendChild(carte(m)); });
     grid.appendChild(frag);
+    surveillerVideos(grid);
     el('empty').style.display = vus.length ? 'none' : 'block';
     el('count').textContent = vus.length + ' média' + (vus.length > 1 ? 's' : '') + ' sur ' + medias.length;
     restaurerFocus();
@@ -1011,6 +1218,7 @@ main{padding:20px;}
     chip.addEventListener('click', function () {
       etat.type = chip.dataset.type;
       rendreFiltreTypes();
+      fermerMenus();
       rendre();
     });
   });
