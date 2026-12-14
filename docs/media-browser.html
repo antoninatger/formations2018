@@ -1175,10 +1175,21 @@ main{padding:20px;}
     return c;
   }
 
+  function sansAccents(t) {
+    return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-_'’]+/g, ' ');
+  }
+
   function rendre() {
+    var motsCherches = sansAccents(etat.recherche).split(/\s+/).filter(Boolean);
     var vus = medias.filter(function (m) {
       if (etat.type !== 'tout' && m.type !== etat.type) return false;
-      if (etat.recherche && (m.nom + ' ' + titreLisible(m.nom).titre).toLowerCase().indexOf(etat.recherche) === -1) return false;
+      if (motsCherches.length) {
+        // Chaque mot doit se trouver dans le titre ou le nom du fichier, dans n'importe
+        // quel ordre, accents et majuscules ignorés : « macron presse » trouve
+        // « Macron mettre la presse au pas ».
+        var botte = sansAccents(m.nom + ' ' + titreLisible(m.nom).titre + ' ' + titreLisible(m.nom).date);
+        if (!motsCherches.every(function (w) { return botte.indexOf(w) !== -1; })) return false;
+      }
       if (etat.formation === '') { if ((m.usages || []).length) return false; }
       else if (etat.formation !== '*' && (m.usages || []).indexOf(etat.formation) === -1) return false;
       var t = etiq.table[m.cle] || [];
