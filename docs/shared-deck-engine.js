@@ -2139,6 +2139,10 @@ function createDeckEngine(config) {
         // On arrive sur la diapo : ce qui a deja ete joue lors d'une visite precedente doit
         // pouvoir rejouer, sinon revenir en arriere donnerait une diapo figee.
         oublierAnimationsJouees(s);
+        // 14 décembre, Anton (histoire de Paul) : des commentaires ouverts par un bouton
+        // doivent être refermés quand on revient sur la diapo. Une boîte qui porte
+        // data-remise="arrivee" repart fermée à chaque arrivée, comme ses étapes.
+        s.querySelectorAll('.reveal-box.show[data-remise="arrivee"]').forEach(el => el.classList.remove('show'));
         // R2 : en arrivant sur une diapo, ses videos retrouvent droit au raccourci. La
         // marque « on a deja essaye » ne vaut que pour la visite en cours, sinon revenir
         // sur une diapo dont la video marche perdrait le lancement a la Fleche droite.
