@@ -1241,6 +1241,7 @@ window.COURS_MEDIA = {
         "illusion-sphere-rose.jpg",
         "illusion-spirales-couleurs.jpg",
         "illusion-stroop.jpg",
+        "illusion-tableau-cache.png",
         "illusion-tables-shepard.jpg",
         "illusion-tours-penchees.jpg",
         "illusion-triangle-kanizsa.png",
@@ -1273,7 +1274,8 @@ window.COURS_MEDIA = {
         "pareidolie-siege-voiture.jpg",
         "pareidolie-toilettes.png",
         "pareidolie-toit.jpg",
-        "pareidolie-tronc-arbre.webp"
+        "pareidolie-tronc-arbre.webp",
+        "van-gogh-autoportrait-1889.jpg"
       ],
       "videos": [
         "cadrage-apres.mp4",
