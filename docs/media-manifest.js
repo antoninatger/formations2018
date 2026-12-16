@@ -1278,7 +1278,7 @@ window.COURS_MEDIA = {
         "van-gogh-autoportrait-1889.jpg"
       ],
       "videos": [
-        "cadrage-apres.mp4",
+        "cadrage-apres-apt.mp4",
         "cadrage-creature-plage.mp4",
         "cadrage-rocketman.mp4",
         "danse-dupliquee.mp4",

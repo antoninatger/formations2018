@@ -12233,7 +12233,7 @@ window.COURS_DIAPOS = {
    "formation": "illusions-d-optique",
    "kind": "simple",
    "attrsRaw": "class=\"slide\" id=\"illu-cadrage-apres\"",
-   "contentHtml": "\n    <div class=\"vidwrap\" data-pose=\"\" data-off-x=\"348.33\" data-off-y=\"121.15\" style=\"left:34.833%;top:12.115%\">\n      <video src=\"../medias/video/cadrage-apres.mp4\" controls=\"\" playsinline=\"\"></video>\n    </div>\n  "
+   "contentHtml": "\n    <div class=\"vidwrap\" data-pose=\"\" data-off-x=\"348.33\" data-off-y=\"121.15\" style=\"left:34.833%;top:12.115%\">\n      <video src=\"../medias/video/cadrage-apres-apt.mp4\" controls=\"\" playsinline=\"\"></video>\n    </div>\n  "
   },
   {
    "id": "illusions-d-optique#illu-cadrage-creature-plage",
