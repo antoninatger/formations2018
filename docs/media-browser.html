@@ -102,6 +102,20 @@ main{padding:20px;}
 .card .fdate{font-size:.72rem;color:var(--mu);font-weight:700;}
 /* Une vidéo n'est chargée que lorsqu'elle arrive à l'écran, et quatre à la fois au plus :
    avant, les 146 vidéos demandaient leur première image toutes ensemble à l'ouverture. */
+.card .thumb img{cursor:zoom-in;}
+/* L'image en grand : un clic sur une vignette l'ouvre, un clic n'importe où ou Échap la
+   referme, les flèches passent à l'image voisine de la grille. */
+.loupe{position:fixed;inset:0;z-index:100;background:rgba(3,6,12,.92);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;padding:24px;cursor:zoom-out;}
+.loupe[hidden]{display:none;}
+.loupe img{max-width:100%;max-height:calc(100vh - 90px);object-fit:contain;border-radius:6px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);}
+.loupe .legende{color:var(--tx);font-weight:800;font-size:1rem;text-align:center;}
+.loupe .legende small{display:block;color:var(--mu);font-weight:600;font-size:.78rem;}
+.loupe .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(28,37,54,.8);
+  border:1px solid var(--bord);color:var(--tx);font-size:1.6rem;width:48px;height:64px;border-radius:12px;cursor:pointer;}
+.loupe .nav:hover{border-color:var(--acc2);}
+.loupe .prec{left:16px;} .loupe .suiv{right:16px;}
 .card .thumb .attente{color:var(--mu);font-size:2.4rem;opacity:.5;}
 .card .thumb.son{flex-direction:column;gap:10px;padding:12px;}
 .card .thumb.son .note{font-size:3rem;color:var(--acc);opacity:.8;}
@@ -233,6 +247,13 @@ main{padding:20px;}
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" style="display:none;">Aucun média ne correspond à ces filtres.</div>
 </main>
+
+<div class="loupe" id="loupe" hidden>
+  <button type="button" class="nav prec" id="loupe-prec" aria-label="Image précédente">‹</button>
+  <img id="loupe-img" alt="">
+  <div class="legende" id="loupe-legende"></div>
+  <button type="button" class="nav suiv" id="loupe-suiv" aria-label="Image suivante">›</button>
+</div>
 
 <script src="media-manifest.js"></script>
 <script src="admin/storage.js"></script>
@@ -1115,6 +1136,7 @@ main{padding:20px;}
       img.loading = 'lazy';
       img.src = m.apercu || m.chemin;
       img.alt = '';
+      img.addEventListener('click', function () { ouvrirLoupe(m); });
       thumb.appendChild(img);
     } else if (m.type === 'audio') {
       thumb.classList.add('son');
@@ -1179,6 +1201,36 @@ main{padding:20px;}
     return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-_'’]+/g, ' ');
   }
 
+  // ── L'image en grand ───────────────────────────────────────────────────────────────
+  var imagesVisibles = [];
+  var loupeIndex = -1;
+  function montrerLoupe(i) {
+    if (i < 0 || i >= imagesVisibles.length) return;
+    loupeIndex = i;
+    var m = imagesVisibles[i];
+    var lisible = titreLisible(m.nom);
+    el('loupe-img').src = m.apercu || m.chemin;
+    var leg = el('loupe-legende');
+    leg.textContent = lisible.titre;
+    var petit = document.createElement('small');
+    petit.textContent = (lisible.date ? lisible.date + ' · ' : '') + m.nom + ' · ' + (i + 1) + ' / ' + imagesVisibles.length;
+    leg.appendChild(petit);
+    el('loupe-prec').hidden = i === 0;
+    el('loupe-suiv').hidden = i === imagesVisibles.length - 1;
+    el('loupe').hidden = false;
+  }
+  function ouvrirLoupe(m) { montrerLoupe(imagesVisibles.indexOf(m)); }
+  function fermerLoupe() { el('loupe').hidden = true; el('loupe-img').removeAttribute('src'); loupeIndex = -1; }
+  el('loupe').addEventListener('click', fermerLoupe);
+  el('loupe-prec').addEventListener('click', function (ev) { ev.stopPropagation(); montrerLoupe(loupeIndex - 1); });
+  el('loupe-suiv').addEventListener('click', function (ev) { ev.stopPropagation(); montrerLoupe(loupeIndex + 1); });
+  document.addEventListener('keydown', function (ev) {
+    if (el('loupe').hidden) return;
+    if (ev.key === 'Escape') fermerLoupe();
+    else if (ev.key === 'ArrowLeft') montrerLoupe(loupeIndex - 1);
+    else if (ev.key === 'ArrowRight') montrerLoupe(loupeIndex + 1);
+  });
+
   function rendre() {
     var motsCherches = sansAccents(etat.recherche).split(/\s+/).filter(Boolean);
     var vus = medias.filter(function (m) {
@@ -1197,6 +1249,7 @@ main{padding:20px;}
       if (etat.etiquette !== '*' && t.indexOf(etat.etiquette) === -1) return false;
       return true;
     });
+    imagesVisibles = vus.filter(function (m) { return m.type === 'image'; });
     var grid = el('grid');
     grid.innerHTML = '';
     var frag = document.createDocumentFragment();
