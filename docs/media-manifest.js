@@ -477,7 +477,7 @@ window.COURS_MEDIA = {
       ],
       "videos": [
         "alerte-ukraine-sensible.mp4",
-        "cadrage-apres.mp4",
+        "cadrage-apres-apt.mp4",
         "cadrage-rocketman.mp4",
         "communiquer-064-13.mp4",
         "communiquer-272-57.mp4",
@@ -925,7 +925,7 @@ window.COURS_MEDIA = {
       "videos": [
         "actu-2026-09-28-bally-bagayoko-poubelle-bartholdi.mp4",
         "alerte-ukraine-sensible.mp4",
-        "cadrage-apres.mp4",
+        "cadrage-apres-apt.mp4",
         "cadrage-rocketman.mp4",
         "danse-dupliquee.mp4",
         "drapeau-avions-1.mp4",
