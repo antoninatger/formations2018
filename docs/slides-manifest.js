@@ -8700,6 +8700,14 @@ window.COURS_DIAPOS = {
    "contentHtml": "\n    <div class=\"imgcard\" data-pose=\"\" data-off-x=\"202.35\" data-off-y=\"146\" style=\"left:20.235%;top:14.6%;width:59.446%;max-width:none\"><img src=\"../medias/images/just-stop-oil.jpg\" alt=\"Deux militantes de Just Stop Oil devant les Tournesols de Van Gogh\" loading=\"lazy\"></div>\n  "
   },
   {
+   "id": "formation-fake-news-niveau2#nv2-slopaganda",
+   "titre": "Slopaganda",
+   "formation": "formation-fake-news-niveau2",
+   "kind": "simple",
+   "attrsRaw": "class=\"slide\" id=\"nv2-slopaganda\"",
+   "contentHtml": "\n    <h2 class=\"ppt-titre\" data-pose=\"\" data-off-x=\"127.308\" data-off-y=\"88.889\" style=\"left:12.731%;top:8.889%;width:42%;max-width:none;padding:6.053px 12.107px 6.053px 12.107px;font-size:60.533px;line-height:1.2;text-align:left;color:var(--acc);\"><span class=\"t-fr\">Slopaganda</span><span class=\"t-en\" hidden=\"\">Slopaganda</span></h2>\n    <div class=\"vidwrap ppt-video\" data-pose=\"\" data-off-x=\"580\" data-off-y=\"50\" style=\"left:58%;top:5%;width:23.4%;max-width:none;aspect-ratio:1080/1920;\"><video src=\"../medias/video/slowpaganda-tondelier-vendez-vos-principes.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></div>\n    <div class=\"speaker-notes\" hidden=\"\">Slopaganda (« slop » + « propaganda ») : contenus de propagande générés en masse par IA pour saturer l’espace informationnel. La vidéo est générée par IA : ce n’est pas la vraie Marine Tondelier.</div>\n  "
+  },
+  {
    "id": "formation-fake-news-niveau2#nv2-leviers-3",
    "titre": "",
    "formation": "formation-fake-news-niveau2",
