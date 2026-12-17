@@ -1191,6 +1191,7 @@ window.COURS_MEDIA = {
         "ia-desinfo-video-22.mp4",
         "ia-frontiere-epstein-video-reelle.mp4",
         "rtbf-coup-etat-ia-reportage.mp4",
+        "slowpaganda-tondelier-vendez-vos-principes.mp4",
         "spotted-white-house-hoax.mp4",
         "trump-huit-jeunes-doute-ia.mp4",
         "will-smith-spaghetti-ia-2023.mp4",
