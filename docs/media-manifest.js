@@ -157,6 +157,7 @@ window.COURS_MEDIA = {
         "actu-2026-02-10-arfi-complotisme-du-haut-rhetorique.mp4",
         "actu-2026-03-31-bally-bayagoko-des-rois-ou-des-noirs.mp4",
         "actu-jeune-homme-noir-pousse-vieux-blanc-sur-le-quai.mp4",
+        "ia-micro-expressions.mp4",
         "ia-ou-pas-arrestation-cherokee-ia.mp4",
         "ia-ou-pas-barre-pole-dance-vraie.mp4",
         "ia-ou-pas-chaton-robinet-ia.mp4",
